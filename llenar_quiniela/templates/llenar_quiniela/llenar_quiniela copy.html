@@ -1,0 +1,2007 @@
+{% extends "principal/base.html" %}
+
+{% block content %}
+<div class="quiniela-page">
+    
+    {% if error_message %}
+    <div class="error-alert" style="background-color: #fee; border: 2px solid #c00; border-radius: 8px; padding: 15px; margin: 20px 0; color: #c00; font-weight: bold; text-align: center; font-size: 16px;">
+        {{ error_message }}
+    </div>
+    {% endif %}
+
+    <h2 class="section-title">1. Selecciona tu nombre</h2>
+
+    <form id="miFormulario" action="{% url 'ingresar_resultado' %}" method="post" class="nombre-form">
+        {% csrf_token %}
+        <label for="cartas">Nombre:</label>
+        <select id="cartas" name="cartas" onchange="this.form.submit()">
+            {% for valor in cartas %}
+                <option value="{{ valor.nombre }} {{ valor.carta }}"
+                    {% if valor.nombre == carta_seleccionada %} selected {% endif %}>
+                    {{ valor.nombre }} ({{ valor.carta }})
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+
+    <h2 class="section-title">2. Llena tu quiniela</h2>
+
+     <!-- IZQUIERDA -->
+        
+
+    <div class="quiniela-layout">
+
+       
+
+        <!-- DERECHA -->
+        <div class="quiniela-lateral">
+        {% for d in diccio_equipos %}
+        {% for f in fotos_equipos %}
+        {% if carta_quiniela == "NC" or carta_quiniela == "CM" or carta_quiniela == "FM" %}
+        <form action="{% url 'ingresar_resultado' %}" method="post" class="quiniela-form">
+        {% csrf_token %}
+
+        <!-- PARTIDO 1 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido1" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j1 }}">
+                {{ d.eq1_j1 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido1" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j1 }}
+                <img src="data:image/png;base64,{{ f.eq2_j1 }}">
+                <input type="radio" name="partido1" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 2 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido2" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j2 }}">
+                {{ d.eq1_j2 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido2" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j2 }}
+                <img src="data:image/png;base64,{{ f.eq2_j2 }}">
+                <input type="radio" name="partido2" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 3 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido3" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j3 }}">
+                {{ d.eq1_j3 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido3" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j3 }}
+                <img src="data:image/png;base64,{{ f.eq2_j3 }}">
+                <input type="radio" name="partido3" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 4 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido4" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j4 }}">
+                {{ d.eq1_j4 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido4" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j4 }}
+                <img src="data:image/png;base64,{{ f.eq2_j4 }}">
+                <input type="radio" name="partido4" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 5 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido5" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j5 }}">
+                {{ d.eq1_j5 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido5" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j5 }}
+                <img src="data:image/png;base64,{{ f.eq2_j5 }}">
+                <input type="radio" name="partido5" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 6 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido6" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j6 }}">
+                {{ d.eq1_j6 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido6" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j6 }}
+                <img src="data:image/png;base64,{{ f.eq2_j6 }}">
+                <input type="radio" name="partido6" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 7 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido7" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j7 }}">
+                {{ d.eq1_j7 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido7" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j7 }}
+                <img src="data:image/png;base64,{{ f.eq2_j7 }}">
+                <input type="radio" name="partido7" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 8 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido8" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j8 }}">
+                {{ d.eq1_j8 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido8" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j8 }}
+                <img src="data:image/png;base64,{{ f.eq2_j8 }}">
+                <input type="radio" name="partido8" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 9 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido9" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j9 }}">
+                {{ d.eq1_j9 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido9" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j9 }}
+                <img src="data:image/png;base64,{{ f.eq2_j9 }}">
+                <input type="radio" name="partido9" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 10 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido10" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j10 }}">
+                {{ d.eq1_j10 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido10" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j10 }}
+                <img src="data:image/png;base64,{{ f.eq2_j10 }}">
+                <input type="radio" name="partido10" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 11 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido11" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j11 }}">
+                {{ d.eq1_j11 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido11" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j11 }}
+                <img src="data:image/png;base64,{{ f.eq2_j11 }}">
+                <input type="radio" name="partido11" value="V">
+            </label>
+        </div>
+
+
+        <input type="hidden" name="nombre_j" value="{{ carta_seleccionada }}">
+
+        <button type="submit" class="btn-guardar">
+            💾 Guardar Predicciones
+        </button>
+
+        </form>
+        {% endif %}
+
+        {% if carta_quiniela == "OD" or carta_quiniela == "OT" %}
+
+
+        <form action="{% url 'ingresar_resultado' %}" method="post" class="quiniela-form">
+        {% csrf_token %}
+
+            <!-- PARTIDO 1 -->
+            <div class="partido">
+                <label class="opcion local">
+                    <input type="checkbox" id='partido1LCH' name="partido1CH" value="L">
+                    <img src="data:image/png;base64,{{ f.eq1_j1 }}">
+                    {{ d.eq1_j1 }}
+                </label>
+
+                <label class="opcion empate">
+                    <input type="checkbox" id='partido1ECH' name="partido1CH" value="E"> Empate
+                </label>
+
+                <label class="opcion visitante">
+                    {{ d.eq2_j1 }}
+                    <img src="data:image/png;base64,{{ f.eq2_j1 }}">
+                    <input type="checkbox" id='partido1VCH' name="partido1CH" value="V">
+                </label>
+            </div>
+
+            <!-- PARTIDO 2 -->
+            <div class="partido">
+                <label class="opcion local">
+                    <input type="checkbox" id='partido2LCH' name="partido2CH" value="L">
+                    <img src="data:image/png;base64,{{ f.eq1_j2 }}">
+                    {{ d.eq1_j2 }}
+                </label>
+
+                <label class="opcion empate">
+                    <input type="checkbox" id='partido2ECH' name="partido2CH" value="E"> Empate
+                </label>
+
+                <label class="opcion visitante">
+                    {{ d.eq2_j2 }}
+                    <img src="data:image/png;base64,{{ f.eq2_j2 }}">
+                    <input type="checkbox" id='partido2VCH' name="partido2CH" value="V">
+                </label>
+            </div>
+
+            <!-- PARTIDO 3 -->
+            <div class="partido">
+                <label class="opcion local">
+                    <input type="checkbox" id='partido3LCH' name="partido3CH" value="L">
+                    <img src="data:image/png;base64,{{ f.eq1_j3 }}">
+                    {{ d.eq1_j3 }}
+                </label>
+
+                <label class="opcion empate">
+                    <input type="checkbox" id='partido3ECH' name="partido3CH" value="E"> Empate
+                </label>
+
+                <label class="opcion visitante">
+                    {{ d.eq2_j3 }}
+                    <img src="data:image/png;base64,{{ f.eq2_j3 }}">
+                    <input type="checkbox" id='partido3VCH' name="partido3CH" value="V">
+                </label>
+            </div>
+
+            <!-- PARTIDO 4 -->
+            <div class="partido">
+                <label class="opcion local">
+                    <input type="checkbox" id='partido4LCH' name="partido4CH" value="L">
+                    <img src="data:image/png;base64,{{ f.eq1_j4 }}">
+                    {{ d.eq1_j4 }}
+                </label>
+
+                <label class="opcion empate">
+                    <input type="checkbox" id='partido4ECH' name="partido4CH" value="E"> Empate
+                </label>
+
+                <label class="opcion visitante">
+                    {{ d.eq2_j4 }}
+                    <img src="data:image/png;base64,{{ f.eq2_j4 }}">
+                    <input type="checkbox" id='partido4VCH' name="partido4CH" value="V">
+                </label>
+            </div>
+
+            <!-- PARTIDO 5 -->
+            <div class="partido">
+                <label class="opcion local">
+                    <input type="checkbox" id='partido5LCH' name="partido5CH" value="L">
+                    <img src="data:image/png;base64,{{ f.eq1_j5 }}">
+                    {{ d.eq1_j5 }}
+                </label>
+
+                <label class="opcion empate">
+                    <input type="checkbox" id='partido5ECH' name="partido5CH" value="E"> Empate
+                </label>
+
+                <label class="opcion visitante">
+                    {{ d.eq2_j5 }}
+                    <img src="data:image/png;base64,{{ f.eq2_j5 }}">
+                    <input type="checkbox" id='partido5VCH' name="partido5CH" value="V">
+                </label>
+            </div>
+
+            <!-- PARTIDO 6 -->
+            <div class="partido">
+                <label class="opcion local">
+                    <input type="checkbox" id='partido6LCH' name="partido6CH" value="L">
+                    <img src="data:image/png;base64,{{ f.eq1_j6 }}">
+                    {{ d.eq1_j6 }}
+                </label>
+
+                <label class="opcion empate">
+                    <input type="checkbox" id='partido6ECH' name="partido6CH" value="E"> Empate
+                </label>
+
+                <label class="opcion visitante">
+                    {{ d.eq2_j6 }}
+                    <img src="data:image/png;base64,{{ f.eq2_j6 }}">
+                    <input type="checkbox" id='partido6VCH' name="partido6CH" value="V">
+                </label>
+            </div>
+
+            <!-- PARTIDO 7 -->
+            <div class="partido">
+                <label class="opcion local">
+                    <input type="checkbox" id='partido7LCH' name="partido7CH" value="L">
+                    <img src="data:image/png;base64,{{ f.eq1_j7 }}">
+                    {{ d.eq1_j7 }}
+                </label>
+
+                <label class="opcion empate">
+                    <input type="checkbox" id='partido7ECH' name="partido7CH" value="E"> Empate
+                </label>
+
+                <label class="opcion visitante">
+                    {{ d.eq2_j7 }}
+                    <img src="data:image/png;base64,{{ f.eq2_j7 }}">
+                    <input type="checkbox" id='partido7VCH' name="partido7CH" value="V">
+                </label>
+            </div>
+
+            <!-- PARTIDO 8 -->
+            <div class="partido">
+                <label class="opcion local">
+                    <input type="checkbox" id='partido8LCH' name="partido8CH" value="L">
+                    <img src="data:image/png;base64,{{ f.eq1_j8 }}">
+                    {{ d.eq1_j8 }}
+                </label>
+
+                <label class="opcion empate">
+                    <input type="checkbox" id='partido8ECH' name="partido8CH" value="E"> Empate
+                </label>
+
+                <label class="opcion visitante">
+                    {{ d.eq2_j8 }}
+                    <img src="data:image/png;base64,{{ f.eq2_j8 }}">
+                    <input type="checkbox" id='partido8VCH' name="partido8CH" value="V">
+                </label>
+            </div>
+
+            <!-- PARTIDO 9 -->
+            <div class="partido">
+                <label class="opcion local">
+                    <input type="checkbox" id='partido9LCH' name="partido9CH" value="L">
+                    <img src="data:image/png;base64,{{ f.eq1_j9 }}">
+                    {{ d.eq1_j9 }}
+                </label>
+
+                <label class="opcion empate">
+                    <input type="checkbox" id='partido9ECH' name="partido9CH" value="E"> Empate
+                </label>
+
+                <label class="opcion visitante">
+                    {{ d.eq2_j9 }}
+                    <img src="data:image/png;base64,{{ f.eq2_j9 }}">
+                    <input type="checkbox" id='partido9VCH' name="partido9CH" value="V">
+                </label>
+            </div>
+
+            <!-- PARTIDO 10 -->
+            <div class="partido">
+                <label class="opcion local">
+                    <input type="checkbox" id='partido10LCH' name="partido10CH" value="L">
+                    <img src="data:image/png;base64,{{ f.eq1_j10 }}">
+                    {{ d.eq1_j10 }}
+                </label>
+
+                <label class="opcion empate">
+                    <input type="checkbox" id='partido10ECH' name="partido10CH" value="E"> Empate
+                </label>
+
+                <label class="opcion visitante">
+                    {{ d.eq2_j10 }}
+                    <img src="data:image/png;base64,{{ f.eq2_j10 }}">
+                    <input type="checkbox" id='partido10VCH' name="partido10CH" value="V">
+                </label>
+            </div>
+
+            <!-- PARTIDO 11 -->
+            <div class="partido">
+                <label class="opcion local">
+                    <input type="checkbox" id='partido11LCH' name="partido11CH" value="L">
+                    <img src="data:image/png;base64,{{ f.eq1_j11 }}">
+                    {{ d.eq1_j11 }}
+                </label>
+
+                <label class="opcion empate">
+                    <input type="checkbox" id='partido11ECH' name="partido11CH" value="E"> Empate
+                </label>
+
+                <label class="opcion visitante">
+                    {{ d.eq2_j11 }}
+                    <img src="data:image/png;base64,{{ f.eq2_j11 }}">
+                    <input type="checkbox" id='partido11VCH' name="partido11CH" value="V">
+                </label>
+            </div>
+        
+        <input type="hidden" name="nombre_j" value="{{ carta_seleccionada }}">
+
+        <button type="submit" class="btn-guardar">
+            💾 Guardar Predicciones
+        </button>
+
+        </form>
+        {% endif %}
+
+        {% if carta_quiniela == "MA" %}
+            <form action="{% url 'ingresar_resultado' %}" method="post" class="quiniela-form">
+            {% csrf_token %}
+
+            <!-- PARTIDO 1 -->
+            <div class="partido-linea">
+                <input type="number" name="partido1LMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+                <img src="data:image/png;base64,{{ f.eq1_j1 }}" class="logo">
+                <span class="equipo">{{ d.eq1_j1 }}</span>
+                <span class="vs">vs</span>
+                <span class="equipo">{{ d.eq2_j1 }}</span>
+                <img src="data:image/png;base64,{{ f.eq2_j1 }}" class="logo">
+                <input type="number" name="partido1VMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+            </div>
+
+            <!-- PARTIDO 2 -->
+            <div class="partido-linea">
+                <input type="number" name="partido2LMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+                <img src="data:image/png;base64,{{ f.eq1_j2 }}" class="logo">
+                <span class="equipo">{{ d.eq1_j2 }}</span>
+                <span class="vs">vs</span>
+                <span class="equipo">{{ d.eq2_j2 }}</span>
+                <img src="data:image/png;base64,{{ f.eq2_j2 }}" class="logo">
+                <input type="number" name="partido2VMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+            </div>
+
+            <!-- PARTIDO 3 -->
+            <div class="partido-linea">
+                <input type="number" name="partido3LMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+                <img src="data:image/png;base64,{{ f.eq1_j3 }}" class="logo">
+                <span class="equipo">{{ d.eq1_j3 }}</span>
+                <span class="vs">vs</span>
+                <span class="equipo">{{ d.eq2_j3 }}</span>
+                <img src="data:image/png;base64,{{ f.eq2_j3 }}" class="logo">
+                <input type="number" name="partido3VMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+            </div>
+
+            <!-- PARTIDO 4 -->
+            <div class="partido-linea">
+                <input type="number" name="partido4LMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+                <img src="data:image/png;base64,{{ f.eq1_j4 }}" class="logo">
+                <span class="equipo">{{ d.eq1_j4 }}</span>
+                <span class="vs">vs</span>
+                <span class="equipo">{{ d.eq2_j4 }}</span>
+                <img src="data:image/png;base64,{{ f.eq2_j4 }}" class="logo">
+                <input type="number" name="partido4VMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+            </div>
+
+            <!-- PARTIDO 5 -->
+            <div class="partido-linea">
+                <input type="number" name="partido5LMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+                <img src="data:image/png;base64,{{ f.eq1_j5 }}" class="logo">
+                <span class="equipo">{{ d.eq1_j5 }}</span>
+                <span class="vs">vs</span>
+                <span class="equipo">{{ d.eq2_j5 }}</span>
+                <img src="data:image/png;base64,{{ f.eq2_j5 }}" class="logo">
+                <input type="number" name="partido5VMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+            </div>
+
+            <!-- PARTIDO 6 -->
+            <div class="partido-linea">
+                <input type="number" name="partido6LMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+                <img src="data:image/png;base64,{{ f.eq1_j6 }}" class="logo">
+                <span class="equipo">{{ d.eq1_j6 }}</span>
+                <span class="vs">vs</span>
+                <span class="equipo">{{ d.eq2_j6 }}</span>
+                <img src="data:image/png;base64,{{ f.eq2_j6 }}" class="logo">
+                <input type="number" name="partido6VMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+            </div>
+
+            <!-- PARTIDO 7 -->
+            <div class="partido-linea">
+                <input type="number" name="partido7LMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+                <img src="data:image/png;base64,{{ f.eq1_j7 }}" class="logo">
+                <span class="equipo">{{ d.eq1_j7 }}</span>
+                <span class="vs">vs</span>
+                <span class="equipo">{{ d.eq2_j7 }}</span>
+                <img src="data:image/png;base64,{{ f.eq2_j7 }}" class="logo">
+                <input type="number" name="partido7VMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+            </div>
+
+            <!-- PARTIDO 8 -->
+            <div class="partido-linea">
+                <input type="number" name="partido8LMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+                <img src="data:image/png;base64,{{ f.eq1_j8 }}" class="logo">
+                <span class="equipo">{{ d.eq1_j8 }}</span>
+                <span class="vs">vs</span>
+                <span class="equipo">{{ d.eq2_j8 }}</span>
+                <img src="data:image/png;base64,{{ f.eq2_j8 }}" class="logo">
+                <input type="number" name="partido8VMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+            </div>
+
+            <!-- PARTIDO 9 -->
+            <div class="partido-linea">
+                <input type="number" name="partido9LMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+                <img src="data:image/png;base64,{{ f.eq1_j9 }}" class="logo">
+                <span class="equipo">{{ d.eq1_j9 }}</span>
+                <span class="vs">vs</span>
+                <span class="equipo">{{ d.eq2_j9 }}</span>
+                <img src="data:image/png;base64,{{ f.eq2_j9 }}" class="logo">
+                <input type="number" name="partido9VMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+            </div>
+
+            <!-- PARTIDO 10 -->
+            <div class="partido-linea">
+                <input type="number" name="partido10LMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+                <img src="data:image/png;base64,{{ f.eq1_j10 }}" class="logo">
+                <span class="equipo">{{ d.eq1_j10 }}</span>
+                <span class="vs">vs</span>
+                <span class="equipo">{{ d.eq2_j10 }}</span>
+                <img src="data:image/png;base64,{{ f.eq2_j10 }}" class="logo">
+                <input type="number" name="partido10VMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+            </div>
+
+            <!-- PARTIDO 11 -->
+            <div class="partido-linea">
+                <input type="number" name="partido11LMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+                <img src="data:image/png;base64,{{ f.eq1_j11 }}" class="logo">
+                <span class="equipo">{{ d.eq1_j11 }}</span>
+                <span class="vs">vs</span>
+                <span class="equipo">{{ d.eq2_j11 }}</span>
+                <img src="data:image/png;base64,{{ f.eq2_j11 }}" class="logo">
+                <input type="number" name="partido11VMA" min="0" max="99" class="marcador campo-marcador" placeholder="Goles" required>
+            </div>
+
+            <input type="hidden" name="nombre_j" value="{{ carta_seleccionada }}">
+
+            <button type="submit" class="btn-guardar">💾 Guardar Predicciones</button>
+
+            </form>
+            {% endif %}
+
+        {% if carta_quiniela == "M" %}
+        <form action="{% url 'ingresar_resultado' %}" method="post" class="quiniela-form">
+        {% csrf_token %}
+
+        <!-- PARTIDO 1 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido1M" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j1 }}">
+                {{ d.eq1_j1 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido1M" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j1 }}
+                <img src="data:image/png;base64,{{ f.eq2_j1 }}">
+                <input type="radio" name="partido1M" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 2 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido2M" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j2 }}">
+                {{ d.eq1_j2 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido2M" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j2 }}
+                <img src="data:image/png;base64,{{ f.eq2_j2 }}">
+                <input type="radio" name="partido2M" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 3 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido3M" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j3 }}">
+                {{ d.eq1_j3 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido3M" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j3 }}
+                <img src="data:image/png;base64,{{ f.eq2_j3 }}">
+                <input type="radio" name="partido3M" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 4 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido4M" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j4 }}">
+                {{ d.eq1_j4 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido4M" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j4 }}
+                <img src="data:image/png;base64,{{ f.eq2_j4 }}">
+                <input type="radio" name="partido4M" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 5 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido5M" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j5 }}">
+                {{ d.eq1_j5 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido5M" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j5 }}
+                <img src="data:image/png;base64,{{ f.eq2_j5 }}">
+                <input type="radio" name="partido5M" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 6 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido6M" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j6 }}">
+                {{ d.eq1_j6 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido6M" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j6 }}
+                <img src="data:image/png;base64,{{ f.eq2_j6 }}">
+                <input type="radio" name="partido6M" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 7 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido7M" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j7 }}">
+                {{ d.eq1_j7 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido7M" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j7 }}
+                <img src="data:image/png;base64,{{ f.eq2_j7 }}">
+                <input type="radio" name="partido7M" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 8 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido8M" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j8 }}">
+                {{ d.eq1_j8 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido8M" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j8 }}
+                <img src="data:image/png;base64,{{ f.eq2_j8 }}">
+                <input type="radio" name="partido8M" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 9 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido9M" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j9 }}">
+                {{ d.eq1_j9 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido9M" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j9 }}
+                <img src="data:image/png;base64,{{ f.eq2_j9 }}">
+                <input type="radio" name="partido9M" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 10 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido10M" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j10 }}">
+                {{ d.eq1_j10 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido10M" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j10 }}
+                <img src="data:image/png;base64,{{ f.eq2_j10 }}">
+                <input type="radio" name="partido10M" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 11 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido11M" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j11 }}">
+                {{ d.eq1_j11 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido11M" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j11 }}
+                <img src="data:image/png;base64,{{ f.eq2_j11 }}">
+                <input type="radio" name="partido11M" value="V">
+            </label>
+        </div>
+
+        <div class="seleccion-equipo">
+            <label for="eq_selM" class="label-equipo">
+                ⭐ Selecciona un equipo
+            </label>
+
+            <select id="eq_selM" name="equipo_seleccionadoM" class="select-equipo">
+                {% for valor in equipos_multi %}
+                    <option value="{{ valor.equipo }}">{{ valor.equipo }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+
+        <input type="hidden" name="nombre_j" value="{{ carta_seleccionada }}">
+
+        <button type="submit" class="btn-guardar">
+            💾 Guardar Predicciones
+        </button>
+
+        </form>
+        {% endif %}
+
+        {% if carta_quiniela == "J" %}
+        <form action="{% url 'ingresar_resultado' %}" method="post" class="quiniela-form">
+        {% csrf_token %}
+
+        <!-- PARTIDO 1 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido1J" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j1 }}">
+                {{ d.eq1_j1 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido1J" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j1 }}
+                <img src="data:image/png;base64,{{ f.eq2_j1 }}">
+                <input type="radio" name="partido1J" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 2 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido2J" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j2 }}">
+                {{ d.eq1_j2 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido2J" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j2 }}
+                <img src="data:image/png;base64,{{ f.eq2_j2 }}">
+                <input type="radio" name="partido2J" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 3 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido3J" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j3 }}">
+                {{ d.eq1_j3 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido3J" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j3 }}
+                <img src="data:image/png;base64,{{ f.eq2_j3 }}">
+                <input type="radio" name="partido3J" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 4 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido4J" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j4 }}">
+                {{ d.eq1_j4 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido4J" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j4 }}
+                <img src="data:image/png;base64,{{ f.eq2_j4 }}">
+                <input type="radio" name="partido4J" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 5 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido5J" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j5 }}">
+                {{ d.eq1_j5 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido5J" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j5 }}
+                <img src="data:image/png;base64,{{ f.eq2_j5 }}">
+                <input type="radio" name="partido5J" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 6 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido6J" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j6 }}">
+                {{ d.eq1_j6 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido6J" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j6 }}
+                <img src="data:image/png;base64,{{ f.eq2_j6 }}">
+                <input type="radio" name="partido6J" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 7 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido7J" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j7 }}">
+                {{ d.eq1_j7 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido7J" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j7 }}
+                <img src="data:image/png;base64,{{ f.eq2_j7 }}">
+                <input type="radio" name="partido7J" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 8 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido8J" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j8 }}">
+                {{ d.eq1_j8 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido8J" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j8 }}
+                <img src="data:image/png;base64,{{ f.eq2_j8 }}">
+                <input type="radio" name="partido8J" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 9 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido9J" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j9 }}">
+                {{ d.eq1_j9 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido9J" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j9 }}
+                <img src="data:image/png;base64,{{ f.eq2_j9 }}">
+                <input type="radio" name="partido9J" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 10 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido10J" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j10 }}">
+                {{ d.eq1_j10 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido10J" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j10 }}
+                <img src="data:image/png;base64,{{ f.eq2_j10 }}">
+                <input type="radio" name="partido10J" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 11 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido11J" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j11 }}">
+                {{ d.eq1_j11 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido11J" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j11 }}
+                <img src="data:image/png;base64,{{ f.eq2_j11 }}">
+                <input type="radio" name="partido11J" value="V">
+            </label>
+        </div>
+
+        <div class="registro-equipo">
+
+            <label class="label-equipo">⭐ Selecciona un equipo</label>
+            <select id="eq_sel" name="equipo_seleccionado" class="select-equipo">
+                {% for valor in equipos_disponibles %}
+                    <option value="{{ valor.equipo }}">{{ valor.equipo }}</option>
+                {% endfor %}
+            </select>
+
+            <div class="jugadores-box">
+                <label class="label-jugador">👤 Jugador 1</label>
+                <input type="text" name="jug" class="input-jugador" placeholder="Nombre del jugador 1">
+
+                <label class="label-jugador">👤 Jugador 2</label>
+                <input type="text" name="jug2" class="input-jugador" placeholder="Nombre del jugador 2">
+            </div>
+
+        </div>
+
+
+        <input type="hidden" name="nombre_j" value="{{ carta_seleccionada }}">
+
+        <button type="submit" class="btn-guardar">
+            💾 Guardar Predicciones
+        </button>
+
+        </form>
+        {% endif %}
+
+        {% if carta_quiniela == "T" %}
+        <form action="{% url 'ingresar_resultado' %}" method="post" class="quiniela-form">
+        {% csrf_token %}
+
+        <!-- PARTIDO 1 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido1T" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j1 }}">
+                {{ d.eq1_j1 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido1T" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j1 }}
+                <img src="data:image/png;base64,{{ f.eq2_j1 }}">
+                <input type="radio" name="partido1T" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 2 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido2T" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j2 }}">
+                {{ d.eq1_j2 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido2T" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j2 }}
+                <img src="data:image/png;base64,{{ f.eq2_j2 }}">
+                <input type="radio" name="partido2T" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 3 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido3T" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j3 }}">
+                {{ d.eq1_j3 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido3T" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j3 }}
+                <img src="data:image/png;base64,{{ f.eq2_j3 }}">
+                <input type="radio" name="partido3T" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 4 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido4T" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j4 }}">
+                {{ d.eq1_j4 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido4T" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j4 }}
+                <img src="data:image/png;base64,{{ f.eq2_j4 }}">
+                <input type="radio" name="partido4T" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 5 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido5T" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j5 }}">
+                {{ d.eq1_j5 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido5T" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j5 }}
+                <img src="data:image/png;base64,{{ f.eq2_j5 }}">
+                <input type="radio" name="partido5T" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 6 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido6T" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j6 }}">
+                {{ d.eq1_j6 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido6T" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j6 }}
+                <img src="data:image/png;base64,{{ f.eq2_j6 }}">
+                <input type="radio" name="partido6T" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 7 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido7T" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j7 }}">
+                {{ d.eq1_j7 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido7T" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j7 }}
+                <img src="data:image/png;base64,{{ f.eq2_j7 }}">
+                <input type="radio" name="partido7T" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 8 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido8T" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j8 }}">
+                {{ d.eq1_j8 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido8T" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j8 }}
+                <img src="data:image/png;base64,{{ f.eq2_j8 }}">
+                <input type="radio" name="partido8T" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 9 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido9T" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j9 }}">
+                {{ d.eq1_j9 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido9T" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j9 }}
+                <img src="data:image/png;base64,{{ f.eq2_j9 }}">
+                <input type="radio" name="partido9T" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 10 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido10T" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j10 }}">
+                {{ d.eq1_j10 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido10T" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j10 }}
+                <img src="data:image/png;base64,{{ f.eq2_j10 }}">
+                <input type="radio" name="partido10T" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 11 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido11T" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j11 }}">
+                {{ d.eq1_j11 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido11T" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j11 }}
+                <img src="data:image/png;base64,{{ f.eq2_j11 }}">
+                <input type="radio" name="partido11T" value="V">
+            </label>
+        </div>
+
+        <div class="registro-equipo">
+
+            <label class="label-equipo">⭐ Selecciona un equipo</label>
+            <select id="eq_sel" name="equipo_seleccionado" class="select-equipo">
+                {% for valor in equipos_disponibles %}
+                    <option value="{{ valor.equipo }}">{{ valor.equipo }}</option>
+                {% endfor %}
+            </select>
+
+            <label class="label-equipo"> Escribe el minuto en el que inicia y en el que termina tu rango (solo escribe en numero)</label>
+
+            <div class="jugadores-box">
+                <label class="label-jugador">Inicio:</label>
+                <input type="text" name="tiempo_gol_inicio" class="input-jugador" placeholder="Minuto inicial">
+
+                <label class="label-jugador">Final</label>
+                <input type="text" name="tiempo_gol_final" class="input-jugador" placeholder="Minuto final">
+            </div>
+
+        </div>
+
+        <input type="hidden" name="nombre_j" value="{{ carta_seleccionada }}">
+
+        <button type="submit" class="btn-guardar">
+            💾 Guardar Predicciones
+        </button>
+
+        </form>
+        {% endif %}
+
+        {% if carta_quiniela == "E" %}
+        <form action="{% url 'ingresar_resultado' %}" method="post" class="quiniela-form">
+        {% csrf_token %}
+
+        <!-- PARTIDO 1 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido1E" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j1 }}">
+                {{ d.eq1_j1 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido1E" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j1 }}
+                <img src="data:image/png;base64,{{ f.eq2_j1 }}">
+                <input type="radio" name="partido1E" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 2 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido2E" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j2 }}">
+                {{ d.eq1_j2 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido2E" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j2 }}
+                <img src="data:image/png;base64,{{ f.eq2_j2 }}">
+                <input type="radio" name="partido2E" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 3 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido3E" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j3 }}">
+                {{ d.eq1_j3 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido3E" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j3 }}
+                <img src="data:image/png;base64,{{ f.eq2_j3 }}">
+                <input type="radio" name="partido3E" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 4 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido4E" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j4 }}">
+                {{ d.eq1_j4 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido4E" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j4 }}
+                <img src="data:image/png;base64,{{ f.eq2_j4 }}">
+                <input type="radio" name="partido4E" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 5 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido5E" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j5 }}">
+                {{ d.eq1_j5 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido5E" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j5 }}
+                <img src="data:image/png;base64,{{ f.eq2_j5 }}">
+                <input type="radio" name="partido5E" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 6 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido6E" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j6 }}">
+                {{ d.eq1_j6 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido6E" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j6 }}
+                <img src="data:image/png;base64,{{ f.eq2_j6 }}">
+                <input type="radio" name="partido6E" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 7 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido7E" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j7 }}">
+                {{ d.eq1_j7 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido7E" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j7 }}
+                <img src="data:image/png;base64,{{ f.eq2_j7 }}">
+                <input type="radio" name="partido7E" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 8 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido8E" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j8 }}">
+                {{ d.eq1_j8 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido8E" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j8 }}
+                <img src="data:image/png;base64,{{ f.eq2_j8 }}">
+                <input type="radio" name="partido8E" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 9 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido9E" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j9 }}">
+                {{ d.eq1_j9 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido9E" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j9 }}
+                <img src="data:image/png;base64,{{ f.eq2_j9 }}">
+                <input type="radio" name="partido9E" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 10 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido10E" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j10 }}">
+                {{ d.eq1_j10 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido10E" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j10 }}
+                <img src="data:image/png;base64,{{ f.eq2_j10 }}">
+                <input type="radio" name="partido10E" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 11 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido11E" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j11 }}">
+                {{ d.eq1_j11 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido11E" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j11 }}
+                <img src="data:image/png;base64,{{ f.eq2_j11 }}">
+                <input type="radio" name="partido11E" value="V">
+            </label>
+        </div>
+
+        <div class="registro-equipo">
+
+            <label class="label-equipo">⭐ Selecciona un equipo</label>
+            <select id="eq_sel" name="equipo_seleccionado" class="select-equipo">
+                {% for valor in equipos_disponibles %}
+                    <option value="{{ valor.equipo }}">{{ valor.equipo }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="momios-box">
+
+            <label class="momios-title">⚽ Este equipo va a tener:</label>
+
+            <div class="momio-opcion">
+                <span class="momio-label">Goles</span>
+
+                <label class="radio-btn">
+                    <input type="radio" name="OE1" value="-">
+                    Menos de {{ momios.0.mom1 }}
+                </label>
+
+                <label class="radio-btn">
+                    <input type="radio" name="OE1" value="+">
+                    Más de {{ momios.0.mom1 }}
+                </label>
+            </div>
+
+            <div class="momio-opcion">
+                <span class="momio-label">Tarjetas</span>
+
+                <label class="radio-btn">
+                    <input type="radio" name="OE2" value="-">
+                    Menos de {{ momios.0.mom2 }}
+                </label>
+
+                <label class="radio-btn">
+                    <input type="radio" name="OE2" value="+">
+                    Más de {{ momios.0.mom2 }}
+                </label>
+            </div>
+
+            <div class="momio-opcion">
+                <span class="momio-label">Tiros de esquina</span>
+
+                <label class="radio-btn">
+                    <input type="radio" name="OE3" value="-">
+                    Menos de {{ momios.0.mom3 }}
+                </label>
+
+                <label class="radio-btn">
+                    <input type="radio" name="OE3" value="+">
+                    Más de {{ momios.0.mom3 }}
+                </label>
+            </div>
+
+        </div>
+
+
+        <input type="hidden" name="nombre_j" value="{{ carta_seleccionada }}">
+
+        <button type="submit" class="btn-guardar">
+            💾 Guardar Predicciones
+        </button>
+
+        </form>
+        {% endif %}
+        {% if carta_quiniela == "PI" %}
+        <form action="{% url 'ingresar_resultado' %}" method="post" class="quiniela-form">
+        {% csrf_token %}
+
+        <!-- PARTIDO 1 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido1PI" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j1 }}">
+                {{ d.eq1_j1 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido1PI" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j1 }}
+                <img src="data:image/png;base64,{{ f.eq2_j1 }}">
+                <input type="radio" name="partido1PI" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 2 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido2PI" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j2 }}">
+                {{ d.eq1_j2 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido2PI" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j2 }}
+                <img src="data:image/png;base64,{{ f.eq2_j2 }}">
+                <input type="radio" name="partido2PI" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 3 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido3PI" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j3 }}">
+                {{ d.eq1_j3 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido3PI" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j3 }}
+                <img src="data:image/png;base64,{{ f.eq2_j3 }}">
+                <input type="radio" name="partido3PI" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 4 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido4PI" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j4 }}">
+                {{ d.eq1_j4 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido4PI" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j4 }}
+                <img src="data:image/png;base64,{{ f.eq2_j4 }}">
+                <input type="radio" name="partido4PI" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 5 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido5PI" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j5 }}">
+                {{ d.eq1_j5 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido5PI" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j5 }}
+                <img src="data:image/png;base64,{{ f.eq2_j5 }}">
+                <input type="radio" name="partido5PI" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 6 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido6PI" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j6 }}">
+                {{ d.eq1_j6 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido6PI" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j6 }}
+                <img src="data:image/png;base64,{{ f.eq2_j6 }}">
+                <input type="radio" name="partido6PI" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 7 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido7PI" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j7 }}">
+                {{ d.eq1_j7 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido7PI" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j7 }}
+                <img src="data:image/png;base64,{{ f.eq2_j7 }}">
+                <input type="radio" name="partido7PI" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 8 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido8PI" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j8 }}">
+                {{ d.eq1_j8 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido8PI" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j8 }}
+                <img src="data:image/png;base64,{{ f.eq2_j8 }}">
+                <input type="radio" name="partido8PI" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 9 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido9PI" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j9 }}">
+                {{ d.eq1_j9 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido9PI" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j9 }}
+                <img src="data:image/png;base64,{{ f.eq2_j9 }}">
+                <input type="radio" name="partido9PI" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 10 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido10PI" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j10 }}">
+                {{ d.eq1_j10 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido10PI" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j10 }}
+                <img src="data:image/png;base64,{{ f.eq2_j10 }}">
+                <input type="radio" name="partido10PI" value="V">
+            </label>
+        </div>
+
+        <!-- PARTIDO 11 -->
+        <div class="partido">
+            <label class="opcion local">
+                <input type="radio" name="partido11PI" value="L">
+                <img src="data:image/png;base64,{{ f.eq1_j11 }}">
+                {{ d.eq1_j11 }}
+            </label>
+
+            <label class="opcion empate">
+                <input type="radio" name="partido11PI" value="E"> Empate
+            </label>
+
+            <label class="opcion visitante">
+                {{ d.eq2_j11 }}
+                <img src="data:image/png;base64,{{ f.eq2_j11 }}">
+                <input type="radio" name="partido11PI" value="V">
+            </label>
+        </div>
+
+        <div class="seleccion-equipo">
+            <label for="eq_selPI" class="label-equipo">
+                ⭐ Selecciona un partido
+            </label>
+
+            <select id="eq_selPI" name="equipo_seleccionadoPI" class="select-equipo">
+                {% for i in "12" %}
+                    <option value="{{ forloop.counter }}">{{ forloop.counter }}</option>
+                {% endfor %}
+            </select>
+
+        </div>
+
+        <div class="seleccion-equipo">
+            <label for="eq_selPI2" class="label-equipo">
+                ⭐ Selecciona los puntos que quieres apostar
+            </label>
+
+            <select id="eq_selPI2" name="equipo_seleccionadoPI2" class="select-equipo">
+                {% for i in "12345" %}
+                    <option value="{{ forloop.counter }}">{{ forloop.counter }}</option>
+                {% endfor %}
+            </select>
+
+        </div>
+
+
+        <input type="hidden" name="nombre_j" value="{{ carta_seleccionada }}">
+
+        <button type="submit" class="btn-guardar">
+            💾 Guardar Predicciones
+        </button>
+
+        </form>
+        {% endif %}
+
+        {% endfor %}
+        {% endfor %}
+
+        </div>
+    </div>
+
+    
+<div class="quiniela-consejo">
+            {{ consejo }}
+        </div>
+</div>
+
+<script>
+    // Script para preservar los datos del formulario y validar antes de enviar
+    document.addEventListener('DOMContentLoaded', function() {
+        // Guardar los datos del formulario en localStorage cuando el usuario escribe/selecciona
+        const forms = document.querySelectorAll('form.quiniela-form');
+        
+        forms.forEach(form => {
+            // Recuperar datos guardados si existen
+            const formKey = 'quiniela_form_data_' + (form.querySelector('[name="nombre_j"]')?.value || 'default');
+            const savedData = sessionStorage.getItem(formKey);
+            
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                Object.keys(data).forEach(key => {
+                    const inputs = form.querySelectorAll(`[name="${key}"]`);
+                    if (inputs.length > 0) {
+                        inputs.forEach(input => {
+                            if (input.type === 'radio' || input.type === 'checkbox') {
+                                if (input.value === data[key]) {
+                                    input.checked = true;
+                                }
+                            } else {
+                                if (input.value === data[key]) {
+                                    input.value = data[key];
+                                }
+                            }
+                        });
+                    }
+                });
+            }
+            
+            // Guardar datos cuando cambian
+            form.addEventListener('change', function() {
+                const formData = new FormData(form);
+                const data = {};
+                formData.forEach((value, key) => {
+                    data[key] = value;
+                });
+                sessionStorage.setItem(formKey, JSON.stringify(data));
+            });
+            
+            form.addEventListener('input', function() {
+                const formData = new FormData(form);
+                const data = {};
+                formData.forEach((value, key) => {
+                    data[key] = value;
+                });
+                sessionStorage.setItem(formKey, JSON.stringify(data));
+            });
+            
+            // Validar antes de enviar
+            form.addEventListener('submit', function(e) {
+                // Obtener todos los radios/checkboxes del formulario
+                const allInputs = form.querySelectorAll('input[type="radio"], input[type="checkbox"]');
+                const textInputs = form.querySelectorAll('input[type="text"]:not([name^="equipo"])');
+                const numberInputs = form.querySelectorAll('input[type="number"].campo-marcador');
+                const selectInputs = form.querySelectorAll('select');
+                
+                let isValid = true;
+                let errorMessage = [];
+                
+                // Validar que al menos un radio/checkbox esté seleccionado para cada grupo
+                const radioGroups = {};
+                const checkboxGroups = {};
+                
+                allInputs.forEach(input => {
+                    if (input.type === 'radio') {
+                        if (!radioGroups[input.name]) {
+                            radioGroups[input.name] = false;
+                        }
+                        if (input.checked) {
+                            radioGroups[input.name] = true;
+                        }
+                    } else if (input.type === 'checkbox') {
+                        if (!checkboxGroups[input.name]) {
+                            checkboxGroups[input.name] = false;
+                        }
+                        if (input.checked) {
+                            checkboxGroups[input.name] = true;
+                        }
+                    }
+                });
+                
+                // Validar radios
+                Object.keys(radioGroups).forEach(group => {
+                    if (!radioGroups[group]) {
+                        isValid = false;
+                        errorMessage.push(`❌ Debes seleccionar una opción para ${group.replace('partido', 'Partido ')}`);
+                    }
+                });
+                
+                // Validar checkboxes si hay
+                Object.keys(checkboxGroups).forEach(group => {
+                    if (!checkboxGroups[group]) {
+                        isValid = false;
+                        errorMessage.push(`❌ Debes seleccionar al menos una opción para ${group.replace('partido', 'Partido ')}`);
+                    }
+                });
+                
+                // Validar text inputs obligatorios (jugadores, tiempos, etc)
+                textInputs.forEach(input => {
+                    if (input.value.trim() === '') {
+                        const label = form.querySelector(`label[for="${input.id}"]`)?.textContent || input.placeholder || input.name;
+                        isValid = false;
+                        errorMessage.push(`❌ El campo "${label}" es obligatorio`);
+                    }
+                });
+                
+                // Validar que los campos de número fueron manipulados (no están vacíos)
+                numberInputs.forEach(input => {
+                    if (input.value === '' || input.value === null) {
+                        isValid = false;
+                        errorMessage.push(`❌ Debes ingresar un marcador en ${input.name.replace(/[A-Z]/g, ' $&').trim()}`);
+                    }
+                });
+                
+                if (!isValid) {
+                    e.preventDefault();
+                    alert('⚠️ Por favor completa todos los campos correctamente:\n\n' + errorMessage.join('\n'));
+                    return false;
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}
+
+
