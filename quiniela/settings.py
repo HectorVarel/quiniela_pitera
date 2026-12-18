@@ -24,11 +24,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-zndzyr=7kvg(b$sumve45*1l07&cq3rw0uyzee5-rkymre64#s'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ["*"]
-#DEBUG = True
-#ALLOWED_HOSTS = []
 
 # Application definition
 
@@ -47,6 +45,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'quiniela.middleware.SeparateSessionMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -147,5 +146,15 @@ os.makedirs(STATIC_TMP, exist_ok=True)
 os.makedirs(STATIC_ROOT, exist_ok=True)
 
 
+
+# Session configuration - Mantener sesiones activas por más tiempo
+SESSION_COOKIE_AGE = 1209600  # 2 semanas en segundos
+SESSION_EXPIRE_AT_BROWSER_CLOSE = False  # No expirar cuando cierres el navegador
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SECURE = False  # Cambiar a True si usas HTTPS en producción
+SESSION_SAVE_EVERY_REQUEST = True  # Actualizar cookie en cada request
+SESSION_COOKIE_SAMESITE = 'Lax'  # Permitir que la cookie se envíe en navegaciones
+SESSION_ENGINE = 'django.contrib.sessions.backends.db'  # Guardar sesiones en BD
+SESSION_COOKIE_DOMAIN = None  # Usar el dominio actual
 
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'

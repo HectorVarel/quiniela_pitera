@@ -2,75 +2,129 @@
 {% load custom_tags %}
 
 {% block content %}
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<body>
+<style>
+    .jornadas-page { max-width: 720px; margin: 0 auto; padding: 24px 16px 36px; color: #063d32; }
+    .jornadas-title { margin: 0 0 20px; font-size: 1.75rem; text-align: center; }
+    .jornada-form { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 18px; font-weight: 700; }
+    .jornada-form select { min-width: 96px; padding: 8px 10px; border: 2px solid #16b99a; border-radius: 6px; background: #fff; color: #063d32; font-weight: 700; }
+    .jornadas-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 20px; }
+    .jornadas-tab { border: 2px solid #16b99a; border-radius: 6px; background: #fff; color: #087b68; padding: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    .jornadas-tab[aria-selected="true"] { background: #087b68; color: #fff; }
+    .jornadas-panel[hidden] { display: none; }
+    .detalle-navegacion { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .detalle-navegacion h2 { margin: 0; font-size: 1.1rem; }
+    .navegacion-btn { width: 42px; height: 42px; border: 0; border-radius: 6px; background: #087b68; color: #fff; font-size: 1.5rem; cursor: pointer; }
+    .jugador-detalle { background: #fff; border: 2px solid #16b99a; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(6, 61, 50, .1); }
+    .jugador-cabecera { display: grid; grid-template-columns: 82px 1fr auto; gap: 12px; align-items: center; padding: 14px; border-bottom: 1px solid #d7eee9; }
+    .jugador-foto, .jugador-sin-foto { width: 82px; height: 82px; border-radius: 50%; object-fit: cover; background: #dff6f0; }
+    .jugador-sin-foto { display: grid; place-items: center; color: #087b68; font-size: 1.25rem; font-weight: 800; }
+    .jugador-nombre { margin: 0; font-size: 1.3rem; }
+    .jugador-carta { margin: 5px 0 0; color: #4b635e; font-weight: 700; }
+    .jugador-puntos { min-width: 54px; padding: 8px; border-radius: 6px; background: #f0b429; color: #24322f; text-align: center; font-weight: 800; }
+    .jugador-puntos span { display: block; font-size: 1.35rem; }
+    .detalle-seccion { padding: 14px; }
+    .detalle-seccion + .detalle-seccion { border-top: 1px solid #d7eee9; }
+    .detalle-seccion h3 { margin: 0 0 10px; font-size: .9rem; text-transform: uppercase; }
+    .predicciones-resumen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .prediccion-juego { padding: 8px; border: 1px solid #b8c4c1; border-radius: 6px; background: #f1f4f3; }
+    .prediccion-juego.acertado { border-color: #2e9b60; background: #e3f5e9; }
+    .prediccion-juego.fallado { border-color: #d75252; background: #fbe7e7; }
+    .prediccion-juego.pendiente { border-color: #b8c4c1; background: #f1f4f3; }
+    .prediccion-juego.marcador-exacto { border-color: #2878c7; background: #e2f0ff; }
+    .prediccion-juego.corregido { border-color: #7950c2; background: #eee7fb; }
+    .prediccion-juego.tiene-ot { border-color: #7950c2; background: #eee7fb; }
+    .prediccion-juego.tiene-m { border-color: #7950c2; background: #eee7fb; }
+    .prediccion-juego strong { color: #1f4138; }
+    .prediccion-juego span { display: block; margin-top: 3px; font-size: .78rem; color: #4b635e; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .prediccion-juego .etiqueta-ot { display: block; margin: 4px 0 0; padding: 2px 5px; border-radius: 4px; background: #6741a6; color: #ffffff; font-size: .68rem; font-weight: 800; text-align: center; }
+    .prediccion-juego .etiqueta-m { display: block; margin: 4px 0 0; padding: 2px 5px; border-radius: 4px; background: #6741a6; color: #ffffff; font-size: .68rem; font-weight: 800; text-align: center; }
+    .prediccion-juego .etiqueta-marcador { display: block; width: 100%; margin: 4px 0 0; padding: 2px 5px; border-radius: 4px; background: #2878c7; color: #ffffff; font-size: .68rem; font-weight: 800; line-height: 1.2; text-align: center; overflow: visible; text-overflow: clip; white-space: nowrap; }
+    .prediccion-juego .marca-correccion { display: inline; margin: 0; color: #6741a6; font-size: .8em; font-weight: 800; white-space: nowrap; }
+    .jugadores-gol-estado { display: grid; gap: 8px; }
+    .jugador-gol { padding: 8px 10px; border-radius: 6px; border: 1px solid #b8c4c1; font-weight: 700; }
+    .jugador-gol.pendiente { background: #f1f4f3; color: #53625f; }
+    .jugador-gol.acertado { border-color: #2e9b60; background: #e3f5e9; color: #176b3c; }
+    .jugador-gol.fallado { border-color: #d75252; background: #fbe7e7; color: #aa3030; }
+    .bono-jugador { float: right; font-weight: 800; }
+    .momios-estado { display: grid; gap: 8px; }
+    .momio-resultado { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; border: 1px solid #b8c4c1; font-weight: 700; }
+    .momio-resultado.pendiente { background: #f1f4f3; color: #53625f; }
+    .momio-resultado.acertado { border-color: #2e9b60; background: #e3f5e9; color: #176b3c; }
+    .momio-resultado.fallado { border-color: #d75252; background: #fbe7e7; color: #aa3030; }
+    .momio-valor { font-weight: 800; white-space: nowrap; }
+    .momio-resultado .bono-jugador { float: none; margin-left: auto; }
+    .tiempo-resultado { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; border: 1px solid #b8c4c1; font-weight: 700; }
+    .tiempo-resultado.pendiente { background: #f1f4f3; color: #53625f; }
+    .tiempo-resultado.acertado { border-color: #2e9b60; background: #e3f5e9; color: #176b3c; }
+    .tiempo-resultado.fallado { border-color: #d75252; background: #fbe7e7; color: #aa3030; }
+    .tiempo-resultado .bono-jugador { float: none; margin-left: auto; }
+    .pi-resultado { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; border: 1px solid #b8c4c1; font-weight: 700; }
+    .pi-resultado.pendiente { background: #f1f4f3; color: #53625f; }
+    .pi-resultado.acertado { border-color: #2e9b60; background: #e3f5e9; color: #176b3c; }
+    .pi-resultado.fallado { border-color: #d75252; background: #fbe7e7; color: #aa3030; }
+    .pi-resultado .bono-jugador { float: none; margin-left: auto; }
+    .apartado-lista { margin: 0; padding-left: 18px; color: #294942; }
+    .clasificacion-grupo { margin-bottom: 24px; }
+    .clasificacion-titulo { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 10px; padding-bottom: 7px; border-bottom: 2px solid #d7eee9; color: #063d32; font-size: 1.1rem; }
+    .clasificacion-titulo span { color: #55706a; font-size: .78rem; font-weight: 700; text-transform: uppercase; }
+    .clasificacion-lista { display: grid; gap: 8px; }
+    .clasificacion-jugador { display: grid; grid-template-columns: 32px 52px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 68px; padding: 8px 10px; border: 1px solid #cbe6df; border-left: 5px solid #16b99a; border-radius: 6px; background: #fff; box-shadow: 0 2px 6px rgba(6, 61, 50, .07); }
+    .clasificacion-jugador.medios { border-left-color: #e7a91a; }
+    .clasificacion-jugador.bajos { border-left-color: #6b8d86; }
+    .clasificacion-jugador.empate { background: #f5fbf9; }
+    .clasificacion-posicion { color: #087b68; font-size: .9rem; font-weight: 800; text-align: center; }
+    .clasificacion-jugador.medios .clasificacion-posicion { color: #9a6b00; }
+    .clasificacion-jugador.bajos .clasificacion-posicion { color: #4b635e; }
+    .clasificacion-foto, .clasificacion-sin-foto { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; background: #dff6f0; }
+    .clasificacion-sin-foto { display: grid; place-items: center; color: #087b68; font-size: .82rem; font-weight: 800; }
+    .clasificacion-nombre { margin: 0; color: #063d32; font-size: 1rem; }
+    .clasificacion-carta { display: inline-block; margin-top: 3px; color: #4b635e; font-size: .78rem; font-weight: 700; }
+    .clasificacion-empate { display: inline-block; margin: 3px 0 0 6px; padding: 2px 5px; border-radius: 4px; background: #dff6f0; color: #087b68; font-size: .66rem; font-weight: 800; text-transform: uppercase; vertical-align: middle; }
+    .clasificacion-puntos { min-width: 52px; color: #063d32; font-size: 1.15rem; font-weight: 800; text-align: right; }
+    .clasificacion-puntos small { display: block; color: #55706a; font-size: .65rem; font-weight: 700; text-transform: uppercase; }
+    @media (min-width: 640px) { .predicciones-resumen { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
 
-    <h1 class="page-title">Selecciona Jornada</h1>
-
-
-    <form id="jornadaForm" method="post" action="{% url 'jornadas' %}" class="jornada-form">
-
-        {% csrf_token %}
-    
-        <label for="opciones">Jornada:</label>
+<main class="jornadas-page">
+    <h1 class="jornadas-title">Resultados por jornada</h1>
+    <form id="jornadaForm" method="post" action="{% url 'jornadas:jornadas' %}" class="jornada-form">
+        {% csrf_token %}<label for="opciones">Jornada</label>
         <select id="opciones" name="opciones">
-            <option value="1" {% if jornada_actual == 1 %} selected {% endif %}>1</option>
-            <option value="2" {% if jornada_actual == 2 %} selected {% endif %}>2</option>
-            <option value="3" {% if jornada_actual == 3 %} selected {% endif %}>3</option>
-            <option value="4" {% if jornada_actual == 4 %} selected {% endif %}>4</option>
-            <option value="5" {% if jornada_actual == 5 %} selected {% endif %}>5</option>
-            <option value="6" {% if jornada_actual == 6 %} selected {% endif %}>6</option>
-            <option value="7" {% if jornada_actual == 7 %} selected {% endif %}>7</option>
-            <option value="8" {% if jornada_actual == 8 %} selected {% endif %}>8</option>
-            <option value="9" {% if jornada_actual == 9 %} selected {% endif %}>9</option>
-            <option value="10" {% if jornada_actual == 10 %} selected {% endif %}>10</option>
-            <option value="11" {% if jornada_actual == 11 %} selected {% endif %}>11</option>
-            <option value="12" {% if jornada_actual == 12 %} selected {% endif %}>12</option>
-            <option value="13" {% if jornada_actual == 13 %} selected {% endif %}>13</option>
-            <option value="14" {% if jornada_actual == 14 %} selected {% endif %}>14</option>
-            <option value="15" {% if jornada_actual == 15 %} selected {% endif %}>15</option>
-            <option value="16" {% if jornada_actual == 16 %} selected {% endif %}>16</option>
-            <option value="17" {% if jornada_actual == 17 %} selected {% endif %}>17</option>
+            <option value="1" {% if jornada_actual == 1 %}selected{% endif %}>1</option><option value="2" {% if jornada_actual == 2 %}selected{% endif %}>2</option><option value="3" {% if jornada_actual == 3 %}selected{% endif %}>3</option><option value="4" {% if jornada_actual == 4 %}selected{% endif %}>4</option><option value="5" {% if jornada_actual == 5 %}selected{% endif %}>5</option><option value="6" {% if jornada_actual == 6 %}selected{% endif %}>6</option><option value="7" {% if jornada_actual == 7 %}selected{% endif %}>7</option><option value="8" {% if jornada_actual == 8 %}selected{% endif %}>8</option><option value="9" {% if jornada_actual == 9 %}selected{% endif %}>9</option><option value="10" {% if jornada_actual == 10 %}selected{% endif %}>10</option><option value="11" {% if jornada_actual == 11 %}selected{% endif %}>11</option><option value="12" {% if jornada_actual == 12 %}selected{% endif %}>12</option><option value="13" {% if jornada_actual == 13 %}selected{% endif %}>13</option><option value="14" {% if jornada_actual == 14 %}selected{% endif %}>14</option><option value="15" {% if jornada_actual == 15 %}selected{% endif %}>15</option><option value="16" {% if jornada_actual == 16 %}selected{% endif %}>16</option><option value="17" {% if jornada_actual == 17 %}selected{% endif %}>17</option>
         </select>
     </form>
-
-    <script>
-        document.getElementById('opciones').addEventListener('change', function() {
-            document.getElementById('jornadaForm').submit();
-        });
-    </script>
-            {% for bloque in bloques %}
-<div class="tabla-bloque">
-
-<table class="pred-table">
-    <thead>
-        <tr>
-            {% for col in bloque.columnas %}
-                <th>{{ col.nombre }}</th>
-            {% endfor %}
-        </tr>
-    </thead>
-
-    <tbody>
-        {% for fila in bloque.filas %}
-        <tr>
-            {% for celda in fila.pred %}
-                <td style="background-color: {{ celda.1 }}; text-align:center;">
-                    {{ celda.0 }}
-                </td>
-            {% endfor %}
-        </tr>
+    <div class="jornadas-tabs" role="tablist" aria-label="Vista de resultados"><button class="jornadas-tab" id="tab-general" type="button" role="tab" aria-selected="true" aria-controls="panel-general">General</button><button class="jornadas-tab" id="tab-detalle" type="button" role="tab" aria-selected="false" aria-controls="panel-detalle">Detalle</button></div>
+    <section class="jornadas-panel" id="panel-detalle" role="tabpanel" aria-labelledby="tab-detalle" hidden>
+        <div class="detalle-navegacion"><button class="navegacion-btn" type="button" id="jugador-anterior" aria-label="Jugador anterior">&#8249;</button><h2 id="detalle-posicion"></h2><button class="navegacion-btn" type="button" id="jugador-siguiente" aria-label="Jugador siguiente">&#8250;</button></div>
+        {% for jugador in detalle_jugadores %}<article class="jugador-detalle" data-jugador-detalle {% if not forloop.first %}hidden{% endif %}><header class="jugador-cabecera">{% if jugador.foto %}<img class="jugador-foto" src="{{ jugador.foto }}" alt="Foto de {{ jugador.nombre }}">{% else %}<div class="jugador-sin-foto" aria-label="{{ jugador.nombre }}">{{ jugador.iniciales }}</div>{% endif %}<div><h2 class="jugador-nombre">{{ jugador.nombre }}</h2><p class="jugador-carta">Carta: {{ jugador.carta }}</p></div><div class="jugador-puntos"><span>{{ jugador.puntos }}</span>Pts.</div></header><section class="detalle-seccion"><h3>Predicciones</h3><div class="predicciones-resumen">{% for juego in jugador.juegos %}<div class="prediccion-juego {{ juego.estado }}{% if juego.tiene_ot %} tiene-ot{% endif %}{% if juego.tiene_m %} tiene-m{% endif %}"><strong>J{{ juego.numero }}: {{ juego.prediccion }}{% if juego.prediccion_corregida %} <span class="marca-correccion">(C)</span>{% endif %}</strong><span title="{{ juego.encuentro }}">{{ juego.encuentro }}</span>{% if juego.tiene_ot %}<span class="etiqueta-ot">OT</span>{% endif %}{% if juego.tiene_m %}<span class="etiqueta-m">M +2</span>{% endif %}{% if juego.marcador_exacto %}<span class="etiqueta-marcador">Marcador +1</span>{% endif %}</div>{% endfor %}</div></section>{% if jugador.apartado_especial %}<section class="detalle-seccion"><h3>Apartado especial</h3>{% if jugador.jugadores_gol %}<p class="jugador-carta">Equipo: {{ jugador.equipo_j }}</p><div class="jugadores-gol-estado">{% for jugador_gol in jugador.jugadores_gol %}<div class="jugador-gol {{ jugador_gol.estado }}">{{ jugador_gol.nombre }}{% if jugador_gol.bono %}<span class="bono-jugador">+{{ jugador_gol.bono }}</span>{% endif %}</div>{% endfor %}</div>{% elif jugador.momios %}<p class="jugador-carta">Equipo: {{ jugador.equipo_e }}</p><div class="momios-estado">{% for momio in jugador.momios %}<div class="momio-resultado {{ momio.estado }}"><span class="momio-valor">{{ momio.eleccion }}</span><span>{{ momio.categoria }}</span>{% if momio.bono %}<span class="bono-jugador">+{{ momio.bono }}</span>{% endif %}</div>{% endfor %}</div>{% elif jugador.tiempo %}<p class="jugador-carta">Equipo: {{ jugador.equipo_t }}</p><div class="tiempo-resultado {{ jugador.tiempo.estado }}"><span>{{ jugador.tiempo.rango }}</span>{% if jugador.tiempo.bono %}<span class="bono-jugador">+{{ jugador.tiempo.bono }}</span>{% endif %}</div>{% elif jugador.pi %}<div class="pi-resultado {{ jugador.pi.estado }}"><span>Juego {{ jugador.pi.partido }}</span><span>Apuesta: {{ jugador.pi.puntos_apostados }}</span>{% if jugador.pi.estado != 'pendiente' %}<span class="bono-jugador">{% if jugador.pi.resultado > 0 %}+{% endif %}{{ jugador.pi.resultado }}</span>{% endif %}</div>{% else %}<ul class="apartado-lista">{% for detalle in jugador.apartado_especial %}<li>{{ detalle }}</li>{% endfor %}</ul>{% endif %}</section>{% endif %}</article>{% empty %}<p>No hay participantes registrados para esta jornada.</p>{% endfor %}
+    </section>
+    <section class="jornadas-panel" id="panel-general" role="tabpanel" aria-labelledby="tab-general">
+        {% for grupo in grupos_general %}
+        <section class="clasificacion-grupo">
+            <h2 class="clasificacion-titulo">{{ grupo.titulo }}<span>{{ grupo.jugadores|length }} participantes</span></h2>
+            <div class="clasificacion-lista">
+                {% for jugador in grupo.jugadores %}
+                <article class="clasificacion-jugador {{ grupo.estilo }}{% if jugador.empate %} empate{% endif %}">
+                    <span class="clasificacion-posicion">{{ jugador.posicion }}</span>
+                    {% if jugador.foto %}<img class="clasificacion-foto" src="{{ jugador.foto }}" alt="Foto de {{ jugador.nombre }}">{% else %}<div class="clasificacion-sin-foto" aria-label="{{ jugador.nombre }}">{{ jugador.iniciales }}</div>{% endif %}
+                    <div><h3 class="clasificacion-nombre">{{ jugador.nombre }}</h3><span class="clasificacion-carta">Carta {{ jugador.carta }}</span>{% if jugador.empate %}<span class="clasificacion-empate">Empate</span>{% endif %}</div>
+                    <div class="clasificacion-puntos">{{ jugador.puntos }}<small>pts.</small></div>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
         {% endfor %}
-    </tbody>
-</table>
-
-</div>
-{% endfor %}
-
-
-
-
-</body>
+    </section>
+</main>
+<script>
+    document.getElementById('opciones').addEventListener('change', () => document.getElementById('jornadaForm').submit());
+    const tabs = document.querySelectorAll('.jornadas-tab'); const panels = document.querySelectorAll('.jornadas-panel');
+    tabs.forEach(tab => tab.addEventListener('click', () => { tabs.forEach(item => item.setAttribute('aria-selected', item === tab)); panels.forEach(panel => panel.hidden = panel.id !== tab.getAttribute('aria-controls')); }));
+    const jugadores = Array.from(document.querySelectorAll('[data-jugador-detalle]')); let indiceActual = 0; const posicion = document.getElementById('detalle-posicion');
+    function mostrarJugador() { jugadores.forEach((jugador, indice) => jugador.hidden = indice !== indiceActual); if (posicion) posicion.textContent = jugadores.length ? `${indiceActual + 1} de ${jugadores.length}` : ''; }
+    document.getElementById('jugador-anterior').addEventListener('click', () => { indiceActual = (indiceActual - 1 + jugadores.length) % jugadores.length; mostrarJugador(); });
+    document.getElementById('jugador-siguiente').addEventListener('click', () => { indiceActual = (indiceActual + 1) % jugadores.length; mostrarJugador(); });
+    mostrarJugador();
+</script>
 
 {% endblock %}

@@ -1,0 +1,252 @@
+{% extends 'principal/base.html' %}
+{% load static %}
+
+{% block title %}Correo Ya Registrado - Quiniela{% endblock %}
+
+{% block content %}
+<div class="registered-container">
+    <div class="registered-content">
+        <div class="registered-card">
+            <div class="registered-icon-wrapper">
+                <i class="fas fa-info-circle registered-icon"></i>
+            </div>
+            
+            <h1 class="registered-title">Correo Ya Registrado</h1>
+
+            <div class="registered-info">
+                <p class="registered-text">
+                    El correo <strong>{{ correo }}</strong> ya ha sido registrado en nuestro sistema.
+                </p>
+                
+                {% if participante_nombre and participante_nombre != 'No asignado' %}
+                    <div class="participante-details">
+                        <p class="details-label">Participante Asignado:</p>
+                        <p class="details-value">{{ participante_nombre }}</p>
+                    </div>
+                    <p class="registered-message">
+                        Este correo está asociado con el participante <strong>{{ participante_nombre }}</strong>. 
+                        Si necesitas cambiar tu participante o tienes alguna pregunta, por favor contacta con el administrador.
+                    </p>
+                {% else %}
+                    <p class="registered-message">
+                        Este correo ya está registrado pero aún no tiene un participante asignado. 
+                        Si crees que esto es un error, por favor contacta con el administrador.
+                    </p>
+                {% endif %}
+            </div>
+
+            <div class="registered-options">
+                <div class="option-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <p><strong>¿Qué puedo hacer?</strong></p>
+                    <ul>
+                        <li>Usa el botón de "Iniciar Sesión" si ya tienes una cuenta</li>
+                        <li>Contacta al administrador si necesitas soporte</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="registered-divider"></div>
+
+            <div class="registered-footer">
+                <a href="{% url 'llenar_quiniela:logout' %}" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Cambiar usuario
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .registered-container {
+        background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+        min-height: calc(100vh - 200px);
+        padding: 40px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .registered-content {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .registered-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        padding: 50px 30px;
+        text-align: center;
+        border-top: 5px solid #ffc107;
+    }
+
+    .registered-icon-wrapper {
+        margin-bottom: 25px;
+    }
+
+    .registered-icon {
+        font-size: 70px;
+        color: #ffc107;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+        50% {
+            transform: scale(1.1);
+            opacity: 0.8;
+        }
+    }
+
+    .registered-title {
+        color: #0b3d2e;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .registered-info {
+        background: #fffbf0;
+        border-left: 4px solid #ffc107;
+        padding: 20px;
+        border-radius: 6px;
+        margin-bottom: 25px;
+        text-align: left;
+    }
+
+    .registered-text {
+        color: #495057;
+        font-size: 0.95rem;
+        margin: 0 0 15px 0;
+        line-height: 1.6;
+    }
+
+    .participante-details {
+        background: white;
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 15px;
+        border: 2px solid #ffc107;
+    }
+
+    .details-label {
+        color: #6c757d;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    .details-value {
+        color: #0b3d2e;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: 0.5px;
+    }
+
+    .registered-message {
+        color: #495057;
+        font-size: 0.9rem;
+        margin: 15px 0 0 0;
+        line-height: 1.6;
+    }
+
+    .registered-options {
+        margin-bottom: 25px;
+    }
+
+    .option-box {
+        background: #f0f8f6;
+        border-left: 4px solid #1abc9c;
+        padding: 15px;
+        border-radius: 6px;
+        text-align: left;
+    }
+
+    .option-box i {
+        color: #1abc9c;
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+
+    .option-box p {
+        color: #0b3d2e;
+        font-size: 0.9rem;
+        margin: 8px 0;
+        font-weight: 600;
+    }
+
+    .option-box ul {
+        list-style: none;
+        padding: 0;
+        margin: 8px 0 0 0;
+    }
+
+    .option-box li {
+        color: #495057;
+        font-size: 0.85rem;
+        padding: 4px 0;
+        line-height: 1.5;
+        margin-left: 15px;
+    }
+
+    .option-box li:before {
+        content: "→ ";
+        color: #1abc9c;
+        font-weight: 600;
+        margin-right: 4px;
+    }
+
+    .registered-divider {
+        border-top: 2px solid #e9ecef;
+        margin: 25px 0;
+    }
+
+    .registered-footer {
+        text-align: center;
+    }
+
+    .btn-back {
+        display: inline-block;
+        padding: 12px 25px;
+        background: linear-gradient(135deg, #0b3d2e, #145a32);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .btn-back:hover {
+        background: linear-gradient(135deg, #145a32, #0b3d2e);
+        box-shadow: 0 4px 12px rgba(11, 61, 46, 0.3);
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+        .registered-card {
+            padding: 35px 20px;
+        }
+
+        .registered-title {
+            font-size: 1.5rem;
+        }
+
+        .registered-icon {
+            font-size: 50px;
+        }
+    }
+</style>
+{% endblock %}

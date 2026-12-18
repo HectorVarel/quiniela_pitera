@@ -16,62 +16,67 @@
     <hr class="divider">
 
     <!-- ================= TITULOS ================= -->
-    <h2 class="section-title">Histórico de títulos</h2>
+    <h2 class="section-title">🏆 Histórico de títulos</h2>
 
-    <div class="table-container small">
-        <table class="styled-table compact">
-            <thead>
-                <tr>
-                    <th>Nombre</th>
-                    <th>Títulos</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for t in titulos %}
-                <tr>
-                    <td>{{ t.nombre }}</td>
-                    <td>{{ t.titulos }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+    <div class="titulos-container">
+        {% for t in titulos %}
+        <div class="titulo-card">
+            <h3>{{ t.nombre }}</h3>
+            <div class="trophy-number">{{ t.titulos }}</div>
+            <div class="trophy-label">Títulos</div>
+        </div>
+        {% empty %}
+        <p class="empty-message">No hay datos de títulos disponibles</p>
+        {% endfor %}
     </div>
 
     <hr class="divider large">
 
     <!-- ================= HISTORICO DINÁMICO ================= -->
-    <h2 class="section-title">Histórico de quinielas ({{ campo_q }})</h2>
+    <h2 class="section-title">📊 Ranking Quiniela</h2>
 
     {% if historico %}
-    <div class="table-wrapper">
-
-        <a class="arrow left" href="?q={{ q_actual|add:'-1' }}">⬅</a>
-
-        <div class="table-container small">
-            <table class="styled-table compact">
-                <thead>
-                    <tr>
-                        <th>Nombre</th>
-                        <th>Lugar</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for h in historico %}
-                    <tr>
-                        <td>{{ h.nombre }}</td>
-                        <td>{{ h|get_attr:campo_q }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+    
+    <!-- Header con información de la jornada -->
+    <div class="jornada-header">
+        <div class="jornada-info">
+            <span class="jornada-label">Quiniela Pitera</span>
+            <span class="jornada-badge" id="jornada-badge">{{ q_actual }}.0</span>
         </div>
-
-        <a class="arrow right" href="?q={{ q_actual|add:'1' }}">➡</a>
-
     </div>
+
+    <!-- Ranking de participantes -->
+    <div class="ranking-container" id="ranking-container">
+        {% for h in historico %}
+        <div class="ranking-item">
+            <div class="ranking-position {% if forloop.counter == 1 %}first{% elif forloop.counter == 2 %}second{% elif forloop.counter == 3 %}third{% else %}other{% endif %}">
+                {{ forloop.counter }}
+            </div>
+            <div class="ranking-name">{{ h.nombre }}</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Controles de navegación -->
+    <div class="navigation-container">
+        {% if q_actual > 1 %}
+        <button class="nav-arrow nav-prev" data-q="{{ q_actual|add:'-1' }}" title="Jornada anterior">←</button>
+        {% else %}
+        <div class="nav-arrow" style="opacity: 0.3; cursor: not-allowed;">←</div>
+        {% endif %}
+        
+        <div class="nav-info"><span id="nav-current">{{ q_actual }}</span> / {{ max_q }}</div>
+        
+        {% if q_actual < max_q %}
+        <button class="nav-arrow nav-next" data-q="{{ q_actual|add:'1' }}" title="Siguiente jornada">→</button>
+        {% else %}
+        <div class="nav-arrow" style="opacity: 0.3; cursor: not-allowed;">→</div>
+        {% endif %}
+    </div>
+
     {% else %}
         <p class="empty-message">
-            No hay registros para {{ campo_q }}
+            😴 No hay registros para {{ campo_q }} - ¡Los competidores aún no comienzan!
         </p>
     {% endif %}
 

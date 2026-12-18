@@ -154,7 +154,6 @@ class Equipos_gol(models.Model):
     santos = models.CharField(max_length = 1, default='1')
     monterrey = models.CharField(max_length = 1, default='1')
     tigres = models.CharField(max_length = 1, default='1')
-    #mazatlan = models.CharField(max_length = 1, default='1')
     necaxa = models.CharField(max_length = 1, default='1')
     san_luis = models.CharField(max_length = 1, default='1')
     leon = models.CharField(max_length = 1, default='1')
@@ -179,7 +178,7 @@ class Equipos_tiempo(models.Model):
     santos = models.CharField(max_length = 1, default='1')
     monterrey = models.CharField(max_length = 1, default='1')
     tigres = models.CharField(max_length = 1, default='1')
-    mazatlan = models.CharField(max_length = 1, default='1')
+    atlante = models.CharField(max_length = 1, default='1')
     necaxa = models.CharField(max_length = 1, default='1')
     san_luis = models.CharField(max_length = 1, default='1')
     leon = models.CharField(max_length = 1, default='1')
@@ -203,7 +202,6 @@ class Equipos_fotos(models.Model):
     santos = models.TextField(max_length = 1000000, default = 'NC')
     monterrey = models.TextField(max_length = 1000000, default = 'NC')
     tigres = models.TextField(max_length = 1000000, default = 'NC')
-    mazatlan = models.TextField(max_length = 1000000, default = 'NC')
     necaxa = models.TextField(max_length = 1000000, default = 'NC')
     san_luis = models.TextField(max_length = 1000000, default = 'NC')
     leon = models.TextField(max_length = 1000000, default = 'NC')
@@ -214,6 +212,29 @@ class Equipos_fotos(models.Model):
 
     def __str__(self):
         return self.nombre
+
+
+class Participante(models.Model):
+    """
+    Modelo para almacenar los participantes de la quiniela.
+    
+    Campos:
+    - nombre: Nombre del participante
+    - correo: Correo electrónico único del participante
+    - registrado: 0 = disponible para registrar, 1 = ya fue registrado
+    """
+    nombre = models.CharField(max_length=255, unique=True)
+    correo = models.EmailField(blank=True, null=True)
+    registrado = models.IntegerField(choices=[(0, 'No registrado'), (1, 'Registrado')], default=0)
+    fecha_creacion = models.DateTimeField(auto_now_add=True)
+    
+    class Meta:
+        verbose_name = 'Participante'
+        verbose_name_plural = 'Participantes'
+        ordering = ['nombre']
+    
+    def __str__(self):
+        return f"{self.nombre} - {'Registrado' if self.registrado else 'Disponible'}"
 
 class Juegos_pendientes(models.Model):
     j1 = models.TextField(max_length = 1000000, default = 'NC')

@@ -1,0 +1,195 @@
+LIGA MX - APERTURA 2026
+Calendario completo (17 jornadas) - extraido de ligamx.net/cancha/partidos
+Formato: DD/MM - HH:MM hr | Local vs Visita
+
+JORNADA 1 (9 partidos)
+16/07 - 19:00 hr | Necaxa vs Atlante
+16/07 - 21:10 hr | Tijuana vs Tigres
+17/07 - 19:00 hr | San Luis vs Cruz Azul
+17/07 - 19:00 hr | Leon vs Atlas
+17/07 - 21:00 hr | Juarez vs Puebla
+18/07 - 17:00 hr | Pumas vs Pachuca
+18/07 - 19:05 hr | Monterrey vs Santos
+18/07 - 19:07 hr | Chivas vs Toluca
+18/07 - 21:10 hr | Queretaro vs America
+
+JORNADA 2 (8 partidos - **FALTA 1 PARTIDO, agregar manualmente**)
+21/07 - 19:00 hr | Cruz Azul vs Puebla
+21/07 - 21:05 hr | Toluca vs Pumas
+24/07 - 21:00 hr | Atlante vs America
+24/07 - 21:00 hr | Tijuana vs Leon
+25/07 - 17:07 hr | Chivas vs Juarez
+25/07 - 21:00 hr | Santos vs Atlas
+25/07 - 21:00 hr | Tigres vs San Luis
+26/07 - 19:06 hr | Pachuca vs Queretaro
+>>> FALTA 1 PARTIDO (posiblemente Monterrey vs Necaxa) <<<
+
+JORNADA 3 (9 partidos)
+31/07 - 19:00 hr | Puebla vs Chivas
+31/07 - 21:00 hr | San Luis vs Tijuana
+31/07 - 21:00 hr | Juarez vs Pumas
+01/08 - 17:00 hr | Queretaro vs Tigres
+01/08 - 19:05 hr | Atlas vs Monterrey
+01/08 - 19:06 hr | Leon vs Pachuca
+01/08 - 21:00 hr | Cruz Azul vs Atlante
+02/08 - 17:00 hr | America vs Santos
+02/08 - 19:10 hr | Toluca vs Necaxa
+
+JORNADA 4 (9 partidos)
+15/08 - 17:00 hr | Atlante vs Toluca
+15/08 - 19:10 hr | Monterrey vs Juarez
+15/08 - 21:10 hr | Atlas vs Tigres
+16/08 - 12:00 hr | Pumas vs Queretaro
+16/08 - 17:00 hr | America vs San Luis
+16/08 - 19:10 hr | Santos vs Chivas
+16/08 - 21:10 hr | Tijuana vs Cruz Azul
+17/08 - 19:00 hr | Necaxa vs Leon
+17/08 - 21:06 hr | Pachuca vs Puebla
+
+JORNADA 5 (9 partidos)
+21/08 - 19:00 hr | Leon vs Monterrey
+21/08 - 19:00 hr | Tigres vs Atlante
+21/08 - 21:10 hr | Juarez vs America
+21/08 - 21:10 hr | Queretaro vs Toluca
+22/08 - 17:07 hr | Chivas vs Tijuana
+22/08 - 19:00 hr | Puebla vs Santos
+22/08 - 21:00 hr | Cruz Azul vs Atlas
+23/08 - 17:00 hr | San Luis vs Pachuca
+23/08 - 19:00 hr | Pumas vs Necaxa
+
+JORNADA 6 (9 partidos)
+28/08 - 19:00 hr | Necaxa vs Cruz Azul
+28/08 - 19:00 hr | Atlante vs Leon
+28/08 - 21:10 hr | Tijuana vs Pumas
+29/08 - 17:00 hr | Atlas vs Queretaro
+29/08 - 17:00 hr | Pachuca vs Chivas
+29/08 - 19:05 hr | America vs Puebla
+29/08 - 21:10 hr | Santos vs Tigres
+30/08 - 18:00 hr | Toluca vs Juarez
+30/08 - 20:10 hr | Monterrey vs San Luis
+
+JORNADA 7 (7 partidos - **FALTAN 2 PARTIDOS, agregar manualmente**)
+04/09 - 21:00 hr | Juarez vs Pachuca
+05/09 - 17:00 hr | San Luis vs Chivas
+05/09 - 19:00 hr | Tigres vs Necaxa
+05/09 - 21:00 hr | Atlas vs Atlante
+06/09 - 17:00 hr | Cruz Azul vs Santos
+10/09 - 21:05 hr | Pumas vs Leon
+15/09 - 19:00 hr | Puebla vs Toluca
+>>> FALTAN 2 PARTIDOS (posiblemente America vs Monterrey y Queretaro vs Guadalajara/Atlante) <<<
+
+JORNADA 8 (9 partidos)
+11/09 - 19:00 hr | Necaxa vs Puebla
+11/09 - 21:00 hr | Atlante vs Pachuca
+11/09 - 21:10 hr | Tijuana vs Queretaro
+12/09 - 17:05 hr | Toluca vs Atlas
+12/09 - 19:10 hr | Monterrey vs Tigres
+12/09 - 21:15 hr | Cruz Azul vs America
+13/09 - 19:00 hr | Santos vs Juarez
+13/09 - 19:07 hr | Chivas vs Pumas
+14/09 - 19:00 hr | Leon vs San Luis
+
+JORNADA 9 (9 partidos)
+18/09 - 19:00 hr | Puebla vs Atlante
+18/09 - 21:00 hr | Juarez vs Tigres
+19/09 - 17:00 hr | Atlas vs Pumas
+19/09 - 17:00 hr | San Luis vs Necaxa
+19/09 - 19:10 hr | Monterrey vs Cruz Azul
+19/09 - 21:15 hr | America vs Chivas
+20/09 - 18:00 hr | Pachuca vs Tijuana
+20/09 - 18:00 hr | Toluca vs Santos
+20/09 - 20:10 hr | Queretaro vs Leon
+
+JORNADA 10 (9 partidos)
+25/09 - 19:00 hr | Atlante vs Monterrey
+25/09 - 21:00 hr | Tijuana vs Atlas
+26/09 - 16:50 hr | Cruz Azul vs Toluca
+26/09 - 17:07 hr | Chivas vs Queretaro
+26/09 - 21:05 hr | Santos vs Pachuca
+26/09 - 21:10 hr | Tigres vs Puebla
+27/09 - 12:00 hr | Pumas vs San Luis
+27/09 - 19:00 hr | Leon vs Juarez
+27/09 - 21:10 hr | Necaxa vs America
+
+JORNADA 11 (9 partidos)
+09/10 - 19:00 hr | Puebla vs Leon
+09/10 - 21:00 hr | Tigres vs Toluca
+10/10 - 17:00 hr | Juarez vs Tijuana
+10/10 - 17:00 hr | Queretaro vs Atlante
+10/10 - 19:00 hr | Atlas vs Chivas
+10/10 - 21:10 hr | America vs Monterrey
+11/10 - 17:00 hr | San Luis vs Santos
+11/10 - 17:15 hr | Pachuca vs Necaxa
+11/10 - 19:10 hr | Pumas vs Cruz Azul
+
+JORNADA 12 (9 partidos)
+16/10 - 19:00 hr | Necaxa vs Atlas
+16/10 - 21:00 hr | Atlante vs Pumas
+16/10 - 21:00 hr | Tijuana vs Puebla
+17/10 - 17:00 hr | Santos vs Queretaro
+17/10 - 17:07 hr | Chivas vs Tigres
+17/10 - 19:00 hr | Leon vs America
+17/10 - 19:00 hr | Toluca vs San Luis
+17/10 - 21:00 hr | Cruz Azul vs Juarez
+18/10 - 19:00 hr | Monterrey vs Pachuca
+
+JORNADA 13 (9 partidos)
+20/10 - 18:07 hr | Chivas vs Necaxa
+20/10 - 19:00 hr | San Luis vs Queretaro
+20/10 - 19:00 hr | Juarez vs Atlante
+20/10 - 21:00 hr | Tigres vs Leon
+21/10 - 19:00 hr | Puebla vs Monterrey
+21/10 - 19:00 hr | Atlas vs America
+21/10 - 19:00 hr | Toluca vs Tijuana
+21/10 - 21:00 hr | Pachuca vs Cruz Azul
+21/10 - 21:00 hr | Santos vs Pumas
+
+JORNADA 14 (9 partidos)
+23/10 - 19:00 hr | Necaxa vs Juarez
+23/10 - 21:00 hr | Atlante vs San Luis
+24/10 - 17:00 hr | Leon vs Toluca
+24/10 - 19:00 hr | Monterrey vs Chivas
+24/10 - 21:00 hr | Pumas vs Tigres
+25/10 - 17:00 hr | Atlas vs Puebla
+25/10 - 17:00 hr | America vs Pachuca
+25/10 - 19:00 hr | Queretaro vs Cruz Azul
+25/10 - 21:00 hr | Tijuana vs Santos
+
+JORNADA 15 (9 partidos)
+30/10 - 19:00 hr | San Luis vs Atlas
+30/10 - 19:00 hr | Juarez vs Queretaro
+30/10 - 21:00 hr | Puebla vs Pumas
+31/10 - 17:00 hr | Pachuca vs Tigres
+31/10 - 19:00 hr | Monterrey vs Tijuana
+31/10 - 19:07 hr | Chivas vs Atlante
+31/10 - 21:00 hr | America vs Toluca
+01/11 - 17:00 hr | Santos vs Necaxa
+01/11 - 19:00 hr | Cruz Azul vs Leon
+
+JORNADA 16 (9 partidos)
+06/11 - 19:00 hr | San Luis vs Juarez
+06/11 - 19:00 hr | Necaxa vs Tijuana
+06/11 - 21:00 hr | Atlante vs Santos
+07/11 - 17:00 hr | Atlas vs Pachuca
+07/11 - 17:00 hr | Tigres vs Cruz Azul
+07/11 - 19:00 hr | Toluca vs Monterrey
+07/11 - 21:00 hr | Pumas vs America
+08/11 - 18:00 hr | Queretaro vs Puebla
+08/11 - 20:00 hr | Leon vs Chivas
+
+JORNADA 17 (9 partidos)
+20/11 - 19:00 hr | Puebla vs San Luis
+20/11 - 21:00 hr | Juarez vs Atlas
+20/11 - 21:00 hr | Tijuana vs Atlante
+21/11 - 17:00 hr | Santos vs Leon
+21/11 - 17:00 hr | Pachuca vs Toluca
+21/11 - 19:00 hr | Pumas vs Monterrey
+21/11 - 21:00 hr | Tigres vs America
+22/11 - 17:07 hr | Chivas vs Cruz Azul
+22/11 - 19:00 hr | Queretaro vs Necaxa
+
+====================================================
+RESUMEN DE JORNADAS INCOMPLETAS (agregar manualmente):
+- JORNADA 2: faltan 1 partido
+- JORNADA 7: faltan 2 partidos
+====================================================

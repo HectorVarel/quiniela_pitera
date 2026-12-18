@@ -1,0 +1,20 @@
+# Entornos virtuales
+venv/
+env/
+.venv/
+
+# Bytecode de Python
+__pycache__/
+*.py[cod]
+
+# Respaldos y bases de datos de prueba (no usadas por la app)
+respaldos/
+db2.sqlite3
+quin_11.sqlite3
+tu_base_de_datos.db
+
+# Editor
+.vscode/
+
+# Logs
+*.log

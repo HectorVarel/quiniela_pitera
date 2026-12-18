@@ -74,6 +74,16 @@ Josue_c = 'NC'
 Josue_c_aux = 'NA'
 Josue_p_p = 'X, X, X, X, X, X, X, X, X, X, X'
 
+Jose_p = 'X, X, X, X, X, X, X, X, X, X, X'
+Jose_c = 'NC'
+Jose_c_aux = 'NA'
+Jose_p_p = 'X, X, X, X, X, X, X, X, X, X, X'
+
+Arturo_p = 'X, X, X, X, X, X, X, X, X, X, X'
+Arturo_c = 'NC'
+Arturo_c_aux = 'NA'
+Arturo_p_p = 'X, X, X, X, X, X, X, X, X, X, X'
+
 Erick_p = 'LEV, V, L, LEV, L, V, V, L, V, V, V'
 Erick_c = 'NC'
 Erick_c_aux = 'NA'
@@ -90,11 +100,11 @@ Resultados_c = 'NO'
 Resultados_c_aux = 'NA'
 jug_gol = ['Toro']
 
-Jugadores = ['Manuel', 'Leo','Luis Angel', 'Horacio', 'Juan Luis', 'Jorge', 'Rafa', 'Fernando', 'Bryan', 'Saem', 'Miguel', 'Alfonso', 'Hector', 'Josue', 'Erick', 'Omar', 'Resultados']
-Jugadores_p = [Manuel_p, Leo_p, Luis_Angel_p, Horacio_p, Juan_Luis_p, Jorge_p, Rafa_p, Fernando_p, Bryan_p, Saem_p, Miguel_p, Alfonso_p, Hector_p, Josue_p, Erick_p, Omar_p, Resultados]
-Jugadores_c = [Manuel_c, Leo_c, Luis_Angel_c, Horacio_c, Juan_Luis_c, Jorge_c, Rafa_c, Fernando_c, Bryan_c, Saem_c, Miguel_c, Alfonso_c, Hector_c, Josue_c, Erick_c, Omar_c, Resultados_c]
-Jugadores_c_aux = [Manuel_c_aux, Leo_c_aux, Luis_Angel_c_aux, Horacio_c_aux, Juan_Luis_c_aux, Jorge_c_aux, Rafa_c_aux, Fernando_c_aux, Bryan_c_aux, Saem_c_aux, Miguel_c_aux, Alfonso_c_aux, Hector_c_aux, Josue_c_aux, Erick_c_aux, Omar_c_aux, Resultados_c_aux]
-Jugadores_p_p = [Manuel_p_p, Leo_p_p, Luis_Angel_p_p, Horacio_p_p, Juan_Luis_p_p, Jorge_p_p, Rafa_p_p, Fernando_p_p, Bryan_p_p, Saem_p_p, Miguel_p_p, Alfonso_p_p, Hector_p_p, Josue_p_p, Erick_p_p, Omar_p_p, Resultados_p]
+Jugadores = ['Manuel', 'Leo','Luis Angel', 'Horacio', 'Juan Luis', 'Jorge', 'Rafa', 'Fernando', 'Bryan', 'Saem', 'Miguel', 'Alfonso', 'Hector', 'Josue', 'Jose', 'Arturo', 'Erick', 'Omar', 'Resultados']
+Jugadores_p = [Manuel_p, Leo_p, Luis_Angel_p, Horacio_p, Juan_Luis_p, Jorge_p, Rafa_p, Fernando_p, Bryan_p, Saem_p, Miguel_p, Alfonso_p, Hector_p, Josue_p, Jose_p, Arturo_p, Erick_p, Omar_p, Resultados]
+Jugadores_c = [Manuel_c, Leo_c, Luis_Angel_c, Horacio_c, Juan_Luis_c, Jorge_c, Rafa_c, Fernando_c, Bryan_c, Saem_c, Miguel_c, Alfonso_c, Hector_c, Josue_c, Jose_c, Arturo_c, Erick_c, Omar_c, Resultados_c]
+Jugadores_c_aux = [Manuel_c_aux, Leo_c_aux, Luis_Angel_c_aux, Horacio_c_aux, Juan_Luis_c_aux, Jorge_c_aux, Rafa_c_aux, Fernando_c_aux, Bryan_c_aux, Saem_c_aux, Miguel_c_aux, Alfonso_c_aux, Hector_c_aux, Josue_c_aux, Jose_c_aux, Arturo_c_aux, Erick_c_aux, Omar_c_aux, Resultados_c_aux]
+Jugadores_p_p = [Manuel_p_p, Leo_p_p, Luis_Angel_p_p, Horacio_p_p, Juan_Luis_p_p, Jorge_p_p, Rafa_p_p, Fernando_p_p, Bryan_p_p, Saem_p_p, Miguel_p_p, Alfonso_p_p, Hector_p_p, Josue_p_p, Jose_p_p, Arturo_p_p, Erick_p_p, Omar_p_p, Resultados_p]
 
 def acceder_predicciones(nom, nj):
     jornada = f'pj{nj}'

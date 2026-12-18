@@ -1,0 +1,38 @@
+llenar_quiniela_equipos_gol
+* Poner a todos los jugadores en 1
+
+llenar_quiniela_estadisticas
+* Poner NA 
+
+llenar_quiniela__participantes
+* Limpiar participantes (quitar el correo y poner "no registrado")
+
+llenar_quiniela_prediccion
+* poner en participantes X, X, X, X, X, X, X, X, X, X, X
+* poner en Resultados NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA
+tabla_general_cartas_aux
+* poner {}
+
+tabla_general_cartas
+* poner NA
+
+tabla_general_horarios_equipos
+* poner NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA
+
+tabla_general_jornada
+* poner 0
+
+tabla_general_jugadores_gol
+* poner NA
+
+tabla_general_pi
+* poner NA
+
+tabla_general_puntos_cartas
+* poner 0
+
+tabla_general_puntos_extra
+* poner 0
+
+tabla_general_tiempo
+* poner 0-0:NA

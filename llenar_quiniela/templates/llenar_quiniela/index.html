@@ -1,0 +1,330 @@
+{% extends 'principal/base.html' %}
+{% load static %}
+
+{% block title %}Login / Registro - Quiniela{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-content">
+        <div class="auth-card">
+            <h1 class="auth-title">Bienvenido a la Quiniela</h1>
+            
+            {% if error %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>Error:</strong> {{ error }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+
+            <!-- Nav tabs -->
+            <ul class="auth-tabs" id="authTabs" role="tablist">
+                <li class="auth-tab-item" role="presentation">
+                    <button class="auth-tab-btn active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button" role="tab" aria-controls="login" aria-selected="true">
+                        Iniciar Sesión
+                    </button>
+                </li>
+                <li class="auth-tab-item" role="presentation">
+                    <button class="auth-tab-btn" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button" role="tab" aria-controls="register" aria-selected="false">
+                        Registrarse
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Tab content -->
+            <div class="tab-content" id="authTabContent">
+                <!-- Login Tab -->
+                <div class="tab-pane fade show active" id="login" role="tabpanel" aria-labelledby="login-tab">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="login-email" class="form-label">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="login-email" name="correo" placeholder="tu@correo.com" required>
+                            <small class="form-text">Ingresa tu correo electrónico registrado</small>
+                        </div>
+                        <input type="hidden" name="accion" value="login">
+                        <button type="submit" class="btn-submit btn-login">
+                            Iniciar Sesión
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Register Tab -->
+                <div class="tab-pane fade" id="register" role="tabpanel" aria-labelledby="register-tab">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="register-email" class="form-label">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="register-email" name="correo" placeholder="tu@correo.com" required>
+                            <small class="form-text">Usa un correo válido para tu registro</small>
+                        </div>
+                        <input type="hidden" name="accion" value="register">
+                        <button type="submit" class="btn-submit btn-register">
+                            Registrarse
+                        </button>
+                    </form>
+                    <hr class="form-divider">
+                    <p class="register-note">
+                        Después de registrarte, podrás seleccionar tu nombre de participante.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Info section -->
+            <div class="info-box">
+                <h5 class="info-title">¿Cómo funciona?</h5>
+                <ol class="info-list">
+                    <li>Regístrate o inicia sesión con tu correo</li>
+                    <li>Selecciona tu nombre de la lista de participantes</li>
+                    <li>¡Listo! Ya puedes llenar tu quiniela</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .auth-container {
+        background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+        min-height: calc(100vh - 200px);
+        padding: 40px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .auth-content {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .auth-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        padding: 40px 30px;
+        border-top: 5px solid #1abc9c;
+    }
+
+    .auth-title {
+        color: #0b3d2e;
+        font-size: 1.8rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .auth-tabs {
+        display: flex;
+        list-style: none;
+        padding: 0;
+        margin: 0 0 30px 0;
+        gap: 10px;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .auth-tab-item {
+        flex: 1;
+    }
+
+    .auth-tab-btn {
+        width: 100%;
+        padding: 12px;
+        background: none;
+        border: none;
+        color: #6c757d;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .auth-tab-btn:hover {
+        color: #1abc9c;
+    }
+
+    .auth-tab-btn.active {
+        color: #0b3d2e;
+        border-bottom-color: #1abc9c;
+    }
+
+    .tab-pane {
+        display: none;
+    }
+
+    .tab-pane.active {
+        display: block;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        display: block;
+        color: #0b3d2e;
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e9ecef;
+        border-radius: 6px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        font-family: 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #1abc9c;
+        box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.1);
+    }
+
+    .form-text {
+        display: block;
+        font-size: 0.8rem;
+        color: #6c757d;
+        margin-top: 4px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        margin-top: 15px;
+    }
+
+    .btn-login {
+        background: linear-gradient(135deg, #0b3d2e, #145a32);
+        color: white;
+    }
+
+    .btn-login:hover {
+        background: linear-gradient(135deg, #145a32, #0b3d2e);
+        box-shadow: 0 4px 12px rgba(11, 61, 46, 0.3);
+    }
+
+    .btn-register {
+        background: #1abc9c;
+        color: white;
+    }
+
+    .btn-register:hover {
+        background: #16a085;
+        box-shadow: 0 4px 12px rgba(26, 188, 156, 0.3);
+    }
+
+    .form-divider {
+        border: none;
+        border-top: 2px solid #e9ecef;
+        margin: 20px 0;
+    }
+
+    .register-note {
+        text-align: center;
+        color: #6c757d;
+        font-size: 0.85rem;
+        margin: 0;
+        font-style: italic;
+    }
+
+    .info-box {
+        background: #f0f4f4;
+        border-left: 4px solid #1abc9c;
+        padding: 20px;
+        border-radius: 6px;
+        margin-top: 30px;
+    }
+
+    .info-title {
+        color: #0b3d2e;
+        font-weight: 700;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        font-size: 0.95rem;
+        letter-spacing: 0.3px;
+    }
+
+    .info-list {
+        color: #495057;
+        padding-left: 20px;
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    .info-list li {
+        margin-bottom: 8px;
+        line-height: 1.6;
+    }
+
+    .info-list li:last-child {
+        margin-bottom: 0;
+    }
+
+    .alert {
+        border-radius: 6px;
+        margin-bottom: 20px;
+        border: none;
+    }
+
+    .alert-danger {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    @media (max-width: 768px) {
+        .auth-card {
+            padding: 30px 20px;
+        }
+
+        .auth-title {
+            font-size: 1.5rem;
+        }
+
+        .btn-submit {
+            padding: 12px;
+            font-size: 0.95rem;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Obtener todos los botones de tabs
+        const tabButtons = document.querySelectorAll('.auth-tab-btn');
+        
+        // Agregar event listeners a cada botón
+        tabButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Obtener el target del tab
+                const targetId = this.getAttribute('data-bs-target');
+                
+                // Remover la clase active de todos los botones y panes
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+                
+                // Agregar la clase active al botón y pane clickeado
+                this.classList.add('active');
+                document.querySelector(targetId).classList.add('active');
+            });
+        });
+    });
+</script>
+{% endblock %}

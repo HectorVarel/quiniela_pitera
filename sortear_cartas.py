@@ -1,32 +1,23 @@
 import os
-import django
 import random
 
-# Configurar Django
+import django
+
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'quiniela.settings')
 django.setup()
 
 from tabla_general.models import Cartas
 
-jor = "1"  # Jornada 1
+# Mazo de 17 cartas (una por jornada, j1 a j17).
+MAZO = ["PI", "PI", "OT", "OT", "MA", "MA", "MA", "M", "M",
+        "J", "J", "T", "T", "E", "E", "FM", "FM"]
 
-jugadores = [
-    "Bryan", "Alfonso", "Brian", "Saem", "Fernando", "Miguel", "Felix", "Omar", "Angel", "Josue", "Diego",
-    "Manuel", "Juan Luis", "Erick", "Hector", "Leo", "Jorge", "Victor", "Rafa", "Horacio", 
-]
-
-for jugador in jugadores:
-    cartas = ["PI", "PI", "OT", "OT", "MA", "MA", "MA", "M", "M", 
-              "J", "J", "T", "T", "E", "E", "FM", "FM"]
-    random.shuffle(cartas)
-    
-    # Obtener o crear el registro del jugador
-    carta_obj, created = Cartas.objects.get_or_create(nombre=jugador)
-    
-    # Asignar cada carta a su columna correspondiente (j1, j2, ..., j17)
-    for i, carta in enumerate(cartas, start=1):
-        setattr(carta_obj, f'j{i}', carta)
-    
-    carta_obj.save()
-    
-    print(f"Cartas de {jugador}: {cartas}")
+# Se toman los jugadores directamente de la tabla Cartas, para que el
+# sorteo siempre coincida con quien esté realmente registrado en la BD.
+for carta in Cartas.objects.all():
+    mazo_jugador = MAZO.copy()
+    random.shuffle(mazo_jugador)
+    for jornada, valor in enumerate(mazo_jugador, start=1):
+        setattr(carta, f'j{jornada}', valor)
+    carta.save()
+    print(f"Cartas de {carta.nombre}: {mazo_jugador}")

@@ -53,7 +53,7 @@
 
     <h1 style="text-align: center;">Selecciona Jornada</h1>
 
-    <form style = 'text-align: center;'id="jornadaForm" method="post" action="{% url 'jornadas' %}">
+    <form style = 'text-align: center;'id="jornadaForm" method="post" action="{% url 'jornadas:jornadas' %}">
         {% csrf_token %}
     
         <label for="opciones">Jornada:</label>

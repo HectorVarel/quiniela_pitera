@@ -5,46 +5,53 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<style>
+    .tabla-general-page { max-width: 1180px; margin: 0 auto; padding: 24px 16px 36px; color: #063d32; }
+    .tabla-general-page .page-title { margin: 0 0 20px; color: #063d32; font-family: inherit; font-size: 1.75rem; text-align: center; }
+    .tabla-general-scroll { overflow-x: auto; border: 2px solid #16b99a; border-radius: 8px; background: #fff; box-shadow: 0 4px 12px rgba(6, 61, 50, .1); }
+    .tabla-general-page .table-jornadas { width: 100%; min-width: 690px; margin: 0; border-collapse: separate; border-spacing: 0; background: #fff; box-shadow: none; font-size: .88rem; }
+    .tabla-general-page .table-jornadas th { padding: 11px 12px; border: 0; border-bottom: 2px solid #16b99a; background: #087b68; color: #fff; font-weight: 800; text-align: center; white-space: nowrap; }
+    .tabla-general-page .table-jornadas td { padding: 10px 12px; border: 0; border-bottom: 1px solid #d7eee9; font-weight: 800; text-align: center; }
+    .tabla-general-page .table-jornadas tr:last-child td { border-bottom: 0; }
+    .tabla-general-page .table-jornadas tr:hover td { filter: brightness(1.03); }
+    .col-posicion { min-width: 46px; background: #e7f5f1; color: #087b68; font-weight: 800; }
+    .col-nombre { position: sticky; left: 0; z-index: 1; width: 104px; min-width: 104px; background: #fff; color: #063d32; overflow-wrap: anywhere; text-align: left !important; }
+    .col-total { min-width: 62px; background: #087b68; color: #fff; }
+    .col-extras { min-width: 64px; background: #f0b429; color: #24322f; }
+    .tabla-general-page .v-0 { background: #f1f4f3; color: #53625f; }
+    @media (max-width: 640px) { .tabla-general-page { padding: 18px 10px 28px; } .tabla-general-page .table-jornadas { font-size: .8rem; } .tabla-general-page .table-jornadas th, .tabla-general-page .table-jornadas td { padding: 9px 10px; } }
+</style>
 
+<main class="tabla-general-page">
 <h1 class="page-title">Tabla General</h1>
-
-
-    <!-- Tabla para mostrar las jornadas -->
+    <div class="tabla-general-scroll">
     <table class="table-jornadas">
     <tr>
+        <th>Pos.</th>
         <th>Nombre</th>
             {% for i in j_range %}
                 <th>J{{ i }}</th>
             {% endfor %}
-        <th>Suma</th>
+        <th>Total</th>
+        <th>Extras</th>
     </tr>
 
     {% for jornada in jornadas %}
     <tr>
+        <td class="col-posicion">{{ jornada.posicion }}</td>
         <td class="col-nombre">{{ jornada.nombre }}</td>
 
-        <td class="{{ jornada.j1|valor_clase }}">{{ jornada.j1 }}</td>
-        <td class="{{ jornada.j2|valor_clase }}">{{ jornada.j2 }}</td>
-        <td class="{{ jornada.j3|valor_clase }}">{{ jornada.j3 }}</td>
-        <td class="{{ jornada.j4|valor_clase }}">{{ jornada.j4 }}</td>
-        <td class="{{ jornada.j5|valor_clase }}">{{ jornada.j5 }}</td>
-        <td class="{{ jornada.j6|valor_clase }}">{{ jornada.j6 }}</td>
-        <td class="{{ jornada.j7|valor_clase }}">{{ jornada.j7 }}</td>
-        <td class="{{ jornada.j8|valor_clase }}">{{ jornada.j8 }}</td>
-        <td class="{{ jornada.j9|valor_clase }}">{{ jornada.j9 }}</td>
-        <td class="{{ jornada.j10|valor_clase }}">{{ jornada.j10 }}</td>
-        <td class="{{ jornada.j11|valor_clase }}">{{ jornada.j11 }}</td>
-        <td class="{{ jornada.j12|valor_clase }}">{{ jornada.j12 }}</td>
-        <td class="{{ jornada.j13|valor_clase }}">{{ jornada.j13 }}</td>
-        <td class="{{ jornada.j14|valor_clase }}">{{ jornada.j14 }}</td>
-        <td class="{{ jornada.j15|valor_clase }}">{{ jornada.j15 }}</td>
-        <td class="{{ jornada.j16|valor_clase }}">{{ jornada.j16 }}</td>
-        <td class="{{ jornada.j17|valor_clase }}">{{ jornada.j17 }}</td>
+        {% for puntos in jornada.puntos_jornada %}
+        <td class="{{ puntos|valor_clase }}">{{ puntos }}</td>
+        {% endfor %}
 
-        <td class="col-suma">{{ jornada.suma_j }}</td>
+        <td class="col-total">{{ jornada.suma_j }}</td>
+        <td class="col-extras">{{ jornada.extras_acumulados }}</td>
     </tr>
     {% endfor %}
 </table>
+    </div>
+    </main>
 
 
 
